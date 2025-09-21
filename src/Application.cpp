@@ -123,8 +123,9 @@ bool Application::Initialize() {
     m_mapRenderer->AddLayer("sanctuaries", "assets/maps/sanctuaries-layer.png");
     m_mapRenderer->AddLayer("migration", "assets/maps/migration-layer.png");
     m_mapRenderer->AddLayer("structures", "assets/maps/structures-layer.png");
-    // Load element data
-    m_elementRenderer->LoadElementsFromJson("assets/data/vulnona-elements.json");
+    // Load element data (temporarily disabled for debugging)
+    // TODO: Re-enable after fixing texture loading issues
+    // m_elementRenderer->LoadElementsFromJson("assets/data/vulnona-elements.json");
     
     m_isRunning = true;
     std::cout << "Application components initialized successfully.\n";

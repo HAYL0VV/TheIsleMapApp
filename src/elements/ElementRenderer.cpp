@@ -82,31 +82,10 @@ bool ElementRenderer::LoadTexture(const std::string& path, GLuint& textureId) {
         return true;
     }
     
-    int width, height, channels;
-    unsigned char* data = stbi_load(path.c_str(), &width, &height, &channels, 0);
-    if (!data) {
-        std::cerr << "Failed to load texture: " << path << "\\n";
-        return false;
-    }
-    
-    glGenTextures(1, &textureId);
-    glBindTexture(GL_TEXTURE_2D, textureId);
-    
-    GLenum format = (channels == 4) ? GL_RGBA : GL_RGB;
-    glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
-    
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    
-    stbi_image_free(data);
-    
-    // Cache the texture
-    m_iconTextures[path] = textureId;
-    
-    std::cout << "Texture loaded successfully: " << path << " (ID: " << textureId << ")\\n";
-    return true;
+    // For now, skip texture loading to avoid crash
+    // TODO: Fix texture loading system properly
+    std::cout << "Skipping texture load for: " << path << " (avoiding crash)\\n";
+    return false;
 }
 
 void ElementRenderer::Render(float mapWidth, float mapHeight, float zoomLevel, float offsetX, float offsetY) {
