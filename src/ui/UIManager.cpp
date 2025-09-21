@@ -193,12 +193,12 @@ void UIManager::RenderLayerControls() {
             m_mapRenderer->SetLayerVisibility("structures", m_showStructuresLayer);
         }
         
-        ImGui::BeginDisabled(); // Disabled for now
-        bool labelsEnabled = false;
-        ImGui::Checkbox("Labels Région", &labelsEnabled);
+        ImGui::BeginDisabled(); // Disabled - needs different implementation 
+        bool vulnonaEnabled = false;
+        ImGui::Checkbox("Labels Région", &vulnonaEnabled);
         ImGui::EndDisabled();
         ImGui::SameLine();
-        ImGui::TextDisabled("(Bientôt disponible)");
+        ImGui::TextDisabled("(En développement)");
     }
     ImGui::End();
 }

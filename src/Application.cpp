@@ -115,8 +115,8 @@ bool Application::Initialize() {
     m_mapRenderer->AddLayer("sanctuaries", "assets/maps/sanctuaries-layer.png");
     m_mapRenderer->AddLayer("migration", "assets/maps/migration-layer.png");
     m_mapRenderer->AddLayer("structures", "assets/maps/structures-layer.png");
-    // Labels layer is optional for now (not available from islemaps.com)
-    // m_mapRenderer->AddLayer("labels", "assets/maps/region-labels.png");
+    // Alternative layer disabled for now (vulnona source needs different approach)
+    // m_mapRenderer->AddLayer("vulnona", "assets/maps/vulnona-gateway-2500.png");
     
     m_isRunning = true;
     std::cout << "Application components initialized successfully.\n";
