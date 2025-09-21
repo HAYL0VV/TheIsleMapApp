@@ -1,0 +1,50 @@
+name: Build Windows Executable
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:  # Permet le déclenchement manuel
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup C++ environment
+      uses: aminya/setup-cpp@v1
+      with:
+        compiler: msvc
+        cmake: true
+        vcpkg: true
+        
+    - name: Install dependencies with vcpkg
+      run: |
+        vcpkg install glfw3:x64-windows
+        vcpkg install jsoncpp:x64-windows
+        vcpkg integrate install
+        
+    - name: Configure CMake
+      run: |
+        cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+        
+    - name: Build project
+      run: |
+        cmake --build build --config Release --parallel 4
+        
+    - name: Copy assets
+      run: |
+        xcopy assets build\Release\assets /E /I /H /Y
+        
+    - name: Create release package
+      run: |
+        cd build\Release
+        7z a ..\..\TheIsleMapApp-Windows.zip TheIsleMapApp.exe assets\
+        
+    - name: Upload executable
+      uses: actions/upload-artifact@v4
+      with:
+        name: TheIsleMapApp-Windows
+        path: TheIsleMapApp-Windows.zip
