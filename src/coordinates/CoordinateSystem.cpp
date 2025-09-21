@@ -68,9 +68,9 @@ void CoordinateSystem::UpdateLoop() {
             }
         }
         
-        // Update every 20 seconds for clipboard, or 500ms for other sources
+        // Update every X seconds for clipboard, or 500ms for other sources
         auto sleepDuration = (m_coordinateSource == CoordinateSource::Clipboard) ? 
-                           std::chrono::seconds(20) : 
+                           std::chrono::seconds(m_clipboardIntervalSeconds) : 
                            std::chrono::milliseconds(500);
         std::this_thread::sleep_for(sleepDuration);
     }

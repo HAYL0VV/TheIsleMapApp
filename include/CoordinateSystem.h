@@ -42,9 +42,14 @@ public:
     void SetCoordinateSource(CoordinateSource source) { m_coordinateSource = source; }
     CoordinateSource GetCoordinateSource() const { return m_coordinateSource; }
     
+    // Clipboard detection interval
+    void SetClipboardInterval(int seconds) { m_clipboardIntervalSeconds = seconds; }
+    int GetClipboardInterval() const { return m_clipboardIntervalSeconds; }
+    
 private:
     Coordinates m_currentCoordinates;
     CoordinateSource m_coordinateSource = CoordinateSource::Manual;
+    int m_clipboardIntervalSeconds = 20; // Default 20 seconds
     
     // Auto-update system
     std::atomic<bool> m_autoUpdateRunning{false};

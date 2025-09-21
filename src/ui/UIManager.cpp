@@ -216,18 +216,53 @@ void UIManager::RenderMarkerControls() {
 }
 
 void UIManager::RenderCoordinateInput() {
-    ImGui::SetNextWindowSize(ImVec2(320, 180), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(ImVec2(320, 220), ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowPos(ImVec2(500, 400), ImGuiCond_FirstUseEver);
     
     if (ImGui::Begin("Coordinate Input", nullptr, ImGuiWindowFlags_NoCollapse)) {
         // Coordinate source selection
         ImGui::Text("Source de coordonnées:");
         static int sourceSelection = 0; // 0=Manual, 1=Clipboard, 2=Memory, 3=OCR
-        const char* sources[] = { "Manuel", "Presse-papier (20s)", "Mémoire", "OCR" };
+        const char* sources[] = { "Manuel", "Presse-papier", "Mémoire", "OCR" };
         
         if (ImGui::Combo("##source", &sourceSelection, sources, IM_ARRAYSIZE(sources))) {
             if (m_coordinateSystem) {
                 m_coordinateSystem->SetCoordinateSource(static_cast<CoordinateSystem::CoordinateSource>(sourceSelection));
+            }
+        }
+        
+        // Clipboard interval setting (only show when Clipboard is selected)
+        if (sourceSelection == 1 && m_coordinateSystem) {
+            ImGui::Spacing();
+            static int clipboardInterval = 20;
+            clipboardInterval = m_coordinateSystem->GetClipboardInterval();
+            
+            ImGui::Text("Intervalle de détection:");
+            ImGui::SetNextItemWidth(200);
+            if (ImGui::SliderInt("##interval", &clipboardInterval, 1, 120, "%d secondes")) {
+                m_coordinateSystem->SetClipboardInterval(clipboardInterval);
+            }
+            
+            // Quick preset buttons
+            ImGui::Text("Raccourcis:");
+            if (ImGui::Button("5s")) {
+                clipboardInterval = 5;
+                m_coordinateSystem->SetClipboardInterval(5);
+            }
+            ImGui::SameLine();
+            if (ImGui::Button("10s")) {
+                clipboardInterval = 10;
+                m_coordinateSystem->SetClipboardInterval(10);
+            }
+            ImGui::SameLine();
+            if (ImGui::Button("20s")) {
+                clipboardInterval = 20;
+                m_coordinateSystem->SetClipboardInterval(20);
+            }
+            ImGui::SameLine();
+            if (ImGui::Button("60s")) {
+                clipboardInterval = 60;
+                m_coordinateSystem->SetClipboardInterval(60);
             }
         }
         
@@ -252,7 +287,8 @@ void UIManager::RenderCoordinateInput() {
                 ImGui::Text("Détection automatique: %s", isAutoRunning ? "ACTIVE" : "INACTIVE");
                 
                 if (sourceSelection == 1) {
-                    ImGui::Text("Vérifie le presse-papier toutes les 20s");
+                    int interval = m_coordinateSystem->GetClipboardInterval();
+                    ImGui::Text("Vérifie le presse-papier toutes les %ds", interval);
                     ImGui::Text("Copiez vos coords depuis The Isle (Tab)");
                 }
             }
