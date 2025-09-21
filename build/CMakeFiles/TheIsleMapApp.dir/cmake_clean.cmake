@@ -27,6 +27,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o.d"
   "CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o"
   "CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o.d"
+  "CMakeFiles/TheIsleMapApp.dir/src/zones/ZoneLabelsRenderer.cpp.o"
+  "CMakeFiles/TheIsleMapApp.dir/src/zones/ZoneLabelsRenderer.cpp.o.d"
   "TheIsleMapApp"
   "TheIsleMapApp.pdb"
 )

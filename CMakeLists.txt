@@ -30,6 +30,8 @@ set(STB_IMAGE_DIR external/stb)
 
 # Source files
 file(GLOB_RECURSE SOURCES "src/*.cpp" "src/*.h")
+# Ensure zone labels renderer is included
+list(APPEND SOURCES "src/zones/ZoneLabelsRenderer.cpp")
 
 # Create executable
 add_executable(${PROJECT_NAME} 

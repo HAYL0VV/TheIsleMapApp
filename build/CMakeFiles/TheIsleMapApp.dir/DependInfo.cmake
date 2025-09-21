@@ -22,6 +22,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/runner/workspace/src/map/MapRenderer.cpp" "CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o" "gcc" "CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o.d"
   "/home/runner/workspace/src/overlay/OverlayManager.cpp" "CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o" "gcc" "CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o.d"
   "/home/runner/workspace/src/ui/UIManager.cpp" "CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o" "gcc" "CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o.d"
+  "/home/runner/workspace/src/zones/ZoneLabelsRenderer.cpp" "CMakeFiles/TheIsleMapApp.dir/src/zones/ZoneLabelsRenderer.cpp.o" "gcc" "CMakeFiles/TheIsleMapApp.dir/src/zones/ZoneLabelsRenderer.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

@@ -3,6 +3,7 @@
 #include "UIManager.h"
 #include "CoordinateSystem.h"
 #include "OverlayManager.h"
+#include "ElementRenderer.h"
 
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
@@ -18,6 +19,7 @@ Application::Application() {
     m_uiManager = std::make_unique<UIManager>();
     m_coordinateSystem = std::make_unique<CoordinateSystem>();
     m_overlayManager = std::make_unique<OverlayManager>();
+    m_elementRenderer = std::make_unique<ElementRenderer>();
 }
 
 Application::~Application() {
@@ -87,9 +89,15 @@ bool Application::Initialize() {
         return false;
     }
     
+    if (!m_elementRenderer->Initialize()) {
+        std::cerr << "Failed to initialize ElementRenderer\n";
+        return false;
+    }
+    
     // Connect components
     m_uiManager->SetMapRenderer(m_mapRenderer.get());
     m_uiManager->SetCoordinateSystem(m_coordinateSystem.get());
+    m_uiManager->SetElementRenderer(m_elementRenderer.get());
     m_overlayManager->SetMapRenderer(m_mapRenderer.get());
     
     // Set up UI callbacks
@@ -109,14 +117,15 @@ bool Application::Initialize() {
     // Set default coordinate source to Clipboard for auto-detection
     m_coordinateSystem->SetCoordinateSource(CoordinateSystem::CoordinateSource::Clipboard);
     
-    // Load map assets
+    // Load map assets (using Gateway map that was working)
     m_mapRenderer->LoadMapTexture("assets/maps/gateway-map.png");
     m_mapRenderer->AddLayer("water", "assets/maps/water-layer.png");
     m_mapRenderer->AddLayer("sanctuaries", "assets/maps/sanctuaries-layer.png");
     m_mapRenderer->AddLayer("migration", "assets/maps/migration-layer.png");
     m_mapRenderer->AddLayer("structures", "assets/maps/structures-layer.png");
-    // Alternative layer disabled for now (vulnona source needs different approach)
-    // m_mapRenderer->AddLayer("vulnona", "assets/maps/vulnona-gateway-2500.png");
+    // Load element data (temporarily disabled for debugging)
+    // TODO: Re-enable after fixing texture loading issues
+    // m_elementRenderer->LoadElementsFromJson("assets/data/vulnona-elements.json");
     
     m_isRunning = true;
     std::cout << "Application components initialized successfully.\n";
@@ -154,6 +163,13 @@ void Application::Render() {
     
     // Render map (will be in ImGui window)
     m_mapRenderer->Render(static_cast<float>(display_w), static_cast<float>(display_h));
+    
+    // Render elements on the map
+    // TODO: Get proper zoom/offset values from MapRenderer
+    if (m_elementRenderer && ImGui::Begin("Map Viewer")) {
+        m_elementRenderer->Render(static_cast<float>(display_w), static_cast<float>(display_h), 1.0f, 0.0f, 0.0f);
+        ImGui::End();
+    }
     
     // Render UI
     m_uiManager->Render();

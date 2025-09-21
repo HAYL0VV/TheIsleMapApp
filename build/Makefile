@@ -465,6 +465,30 @@ src/ui/UIManager.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TheIsleMapApp.dir/build.make CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.s
 .PHONY : src/ui/UIManager.cpp.s
 
+src/zones/ZoneLabelsRenderer.o: src/zones/ZoneLabelsRenderer.cpp.o
+.PHONY : src/zones/ZoneLabelsRenderer.o
+
+# target to build an object file
+src/zones/ZoneLabelsRenderer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TheIsleMapApp.dir/build.make CMakeFiles/TheIsleMapApp.dir/src/zones/ZoneLabelsRenderer.cpp.o
+.PHONY : src/zones/ZoneLabelsRenderer.cpp.o
+
+src/zones/ZoneLabelsRenderer.i: src/zones/ZoneLabelsRenderer.cpp.i
+.PHONY : src/zones/ZoneLabelsRenderer.i
+
+# target to preprocess a source file
+src/zones/ZoneLabelsRenderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TheIsleMapApp.dir/build.make CMakeFiles/TheIsleMapApp.dir/src/zones/ZoneLabelsRenderer.cpp.i
+.PHONY : src/zones/ZoneLabelsRenderer.cpp.i
+
+src/zones/ZoneLabelsRenderer.s: src/zones/ZoneLabelsRenderer.cpp.s
+.PHONY : src/zones/ZoneLabelsRenderer.s
+
+# target to generate assembly for a file
+src/zones/ZoneLabelsRenderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TheIsleMapApp.dir/build.make CMakeFiles/TheIsleMapApp.dir/src/zones/ZoneLabelsRenderer.cpp.s
+.PHONY : src/zones/ZoneLabelsRenderer.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -516,6 +540,9 @@ help:
 	@echo "... src/ui/UIManager.o"
 	@echo "... src/ui/UIManager.i"
 	@echo "... src/ui/UIManager.s"
+	@echo "... src/zones/ZoneLabelsRenderer.o"
+	@echo "... src/zones/ZoneLabelsRenderer.i"
+	@echo "... src/zones/ZoneLabelsRenderer.s"
 .PHONY : help
 
 
