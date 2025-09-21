@@ -117,8 +117,8 @@ bool Application::Initialize() {
     // Set default coordinate source to Clipboard for auto-detection
     m_coordinateSystem->SetCoordinateSource(CoordinateSystem::CoordinateSource::Clipboard);
     
-    // Load map assets (using Vulnona map as base)
-    m_mapRenderer->LoadMapTexture("assets/maps/gateway-map-vulnona.png");
+    // Load map assets (using Gateway map that was working)
+    m_mapRenderer->LoadMapTexture("assets/maps/gateway-map.png");
     m_mapRenderer->AddLayer("water", "assets/maps/water-layer.png");
     m_mapRenderer->AddLayer("sanctuaries", "assets/maps/sanctuaries-layer.png");
     m_mapRenderer->AddLayer("migration", "assets/maps/migration-layer.png");

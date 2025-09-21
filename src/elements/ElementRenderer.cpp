@@ -2,9 +2,9 @@
 #include <imgui.h>
 #include <iostream>
 #include <fstream>
+#include <cmath>
 #include <json/json.h>
 
-#define STB_IMAGE_IMPLEMENTATION
 #include "../external/stb/stb_image.h"
 
 std::vector<Element> ElementRenderer::s_emptyVector;
