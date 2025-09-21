@@ -1,7 +1,12 @@
 @echo off
+REM FORCER LE SCRIPT A S'EXECUTER DEPUIS SON PROPRE REPERTOIRE
+cd /d "%~dp0"
+
 echo ========================================
 echo   COMPILATION ULTRA-SIMPLE
 echo ========================================
+echo.
+echo Repertoire de travail: %CD%
 echo.
 echo Cette version utilise les outils deja installes sur Windows
 echo.

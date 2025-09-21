@@ -1,9 +1,14 @@
 @echo off
 setlocal enabledelayedexpansion
 
+REM FORCER LE SCRIPT A S'EXECUTER DEPUIS SON PROPRE REPERTOIRE
+cd /d "%~dp0"
+
 echo ========================================
 echo   TheIsleMapApp - Compilation Windows
 echo ========================================
+echo.
+echo Repertoire de travail: %CD%
 echo.
 
 REM Vérifier si les outils existent déjà
