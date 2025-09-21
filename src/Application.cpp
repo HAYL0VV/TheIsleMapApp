@@ -3,8 +3,6 @@
 #include "UIManager.h"
 #include "CoordinateSystem.h"
 #include "OverlayManager.h"
-#include "ElementRenderer.h"
-#include "ZoneLabels.h"
 
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
@@ -20,8 +18,7 @@ Application::Application() {
     m_uiManager = std::make_unique<UIManager>();
     m_coordinateSystem = std::make_unique<CoordinateSystem>();
     m_overlayManager = std::make_unique<OverlayManager>();
-    m_elementRenderer = std::make_unique<ElementRenderer>();
-    m_zoneLabelsRenderer = std::make_unique<ZoneLabelsRenderer>();
+    // Overlay renderers removed
 }
 
 Application::~Application() {
@@ -91,25 +88,15 @@ bool Application::Initialize() {
         return false;
     }
     
-    if (!m_elementRenderer->Initialize()) {
-        std::cerr << "Failed to initialize ElementRenderer\n";
-        return false;
-    }
-    
-    if (!m_zoneLabelsRenderer->Initialize()) {
-        std::cerr << "Failed to initialize ZoneLabelsRenderer\n";
-        return false;
-    }
+    // Overlay renderers removed
     
     // Connect components
     m_uiManager->SetMapRenderer(m_mapRenderer.get());
     m_uiManager->SetCoordinateSystem(m_coordinateSystem.get());
-    m_uiManager->SetElementRenderer(m_elementRenderer.get());
+    // Overlay renderer connections removed
     m_overlayManager->SetMapRenderer(m_mapRenderer.get());
     
-    // Connect renderers to MapRenderer for overlay rendering
-    m_mapRenderer->SetElementRenderer(m_elementRenderer.get());
-    m_mapRenderer->SetZoneLabelsRenderer(m_zoneLabelsRenderer.get());
+    // Overlay connections removed
     
     // Set up UI callbacks
     m_uiManager->SetToggleOverlayCallback([this](bool enable) {
@@ -134,12 +121,6 @@ bool Application::Initialize() {
     m_mapRenderer->AddLayer("sanctuaries", "assets/maps/sanctuaries-layer.png");
     m_mapRenderer->AddLayer("migration", "assets/maps/migration-layer.png");
     m_mapRenderer->AddLayer("structures", "assets/maps/structures-layer.png");
-    // Load element data - now using colored circles instead of textures
-    m_elementRenderer->LoadElementsFromJson("assets/data/vulnona-elements.json");
-    
-    // Load zone labels from image analysis
-    m_zoneLabelsRenderer->LoadLabelsFromJson("assets/data/zone-labels.json");
-    
     m_isRunning = true;
     std::cout << "Application components initialized successfully.\n";
     

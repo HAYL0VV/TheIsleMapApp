@@ -1,6 +1,4 @@
 #include "MapRenderer.h"
-#include "ElementRenderer.h"
-#include "ZoneLabels.h"
 #include <imgui.h>
 #include <GLFW/glfw3.h>
 #include <GL/gl.h>
@@ -140,13 +138,7 @@ void MapRenderer::Render(float windowWidth, float windowHeight) {
             }
         }
         
-        // Render Vulnova elements and zone labels on the same canvas
-        if (m_elementRenderer) {
-            m_elementRenderer->Render(canvas_p0, canvas_sz, m_zoom, m_panX, m_panY);
-        }
-        if (m_zoneLabelsRenderer) {
-            m_zoneLabelsRenderer->Render(canvas_p0, canvas_sz, m_zoom, m_panX, m_panY);
-        }
+        // Overlays removed per user request
     }
     ImGui::End();
 }

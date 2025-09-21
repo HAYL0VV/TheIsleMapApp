@@ -7,8 +7,7 @@ class MapRenderer;
 class UIManager;
 class CoordinateSystem;
 class OverlayManager;
-class ElementRenderer;
-class ZoneLabelsRenderer;
+// Overlay renderer classes removed
 
 class Application {
 public:
@@ -25,8 +24,7 @@ private:
     std::unique_ptr<UIManager> m_uiManager;
     std::unique_ptr<CoordinateSystem> m_coordinateSystem;
     std::unique_ptr<OverlayManager> m_overlayManager;
-    std::unique_ptr<ElementRenderer> m_elementRenderer;
-    std::unique_ptr<ZoneLabelsRenderer> m_zoneLabelsRenderer;
+    // Overlay renderer members removed
     
     bool m_isRunning = false;
     bool m_overlayMode = false;

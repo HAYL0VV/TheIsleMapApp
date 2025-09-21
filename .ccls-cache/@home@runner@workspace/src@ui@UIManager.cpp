@@ -1,6 +1,7 @@
 #include "UIManager.h"
 #include "MapRenderer.h"
 #include "CoordinateSystem.h"
+// ElementRenderer removed
 #include <imgui.h>
 #include <iostream>
 
@@ -196,28 +197,16 @@ void UIManager::RenderLayerControls() {
         ImGui::Separator();
         ImGui::Text("Éléments Vulnona:");
         
-        if (ImGui::Checkbox("Animaux terrestres", &m_showAnimalsLayer) && m_elementRenderer) {
-            m_elementRenderer->SetCategoryVisibility("animals_terrestrial", m_showAnimalsLayer);
         }
         
-        if (ImGui::Checkbox("Animaux aquatiques", &m_showAquaticLayer) && m_elementRenderer) {
-            m_elementRenderer->SetCategoryVisibility("animals_aquatic", m_showAquaticLayer);
         }
         
-        if (ImGui::Checkbox("Fruits", &m_showFruitsLayer) && m_elementRenderer) {
-            m_elementRenderer->SetCategoryVisibility("fruits", m_showFruitsLayer);
         }
         
-        if (ImGui::Checkbox("Noix", &m_showNutsLayer) && m_elementRenderer) {
-            m_elementRenderer->SetCategoryVisibility("nuts", m_showNutsLayer);
         }
         
-        if (ImGui::Checkbox("Végétables", &m_showVegetablesLayer) && m_elementRenderer) {
-            m_elementRenderer->SetCategoryVisibility("vegetables", m_showVegetablesLayer);
         }
         
-        if (ImGui::Checkbox("Fleurs", &m_showFlowersLayer) && m_elementRenderer) {
-            m_elementRenderer->SetCategoryVisibility("flowers", m_showFlowersLayer);
         }
     }
     ImGui::End();

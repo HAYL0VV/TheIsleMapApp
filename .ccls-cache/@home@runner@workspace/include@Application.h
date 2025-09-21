@@ -8,6 +8,7 @@ class UIManager;
 class CoordinateSystem;
 class OverlayManager;
 class ElementRenderer;
+class ZoneLabelsRenderer;
 
 class Application {
 public:
@@ -25,6 +26,7 @@ private:
     std::unique_ptr<CoordinateSystem> m_coordinateSystem;
     std::unique_ptr<OverlayManager> m_overlayManager;
     std::unique_ptr<ElementRenderer> m_elementRenderer;
+    std::unique_ptr<ZoneLabelsRenderer> m_zoneLabelsRenderer;
     
     bool m_isRunning = false;
     bool m_overlayMode = false;

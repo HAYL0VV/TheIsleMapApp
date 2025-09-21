@@ -5,7 +5,6 @@
 
 class MapRenderer;
 class CoordinateSystem;
-class ElementRenderer;
 
 class UIManager {
 public:
@@ -20,7 +19,6 @@ public:
     void SetToggleOverlayCallback(std::function<void(bool)> callback) { m_toggleOverlayCallback = callback; }
     void SetMapRenderer(MapRenderer* renderer) { m_mapRenderer = renderer; }
     void SetCoordinateSystem(CoordinateSystem* coordSystem) { m_coordinateSystem = coordSystem; }
-    void SetElementRenderer(ElementRenderer* elementRenderer) { m_elementRenderer = elementRenderer; }
     
     // Theme and styling
     void ApplyDarkTheme();
@@ -31,7 +29,6 @@ public:
 private:
     MapRenderer* m_mapRenderer = nullptr;
     CoordinateSystem* m_coordinateSystem = nullptr;
-    ElementRenderer* m_elementRenderer = nullptr;
     
     std::function<void(bool)> m_toggleOverlayCallback;
     
