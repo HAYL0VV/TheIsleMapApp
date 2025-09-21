@@ -1,4 +1,6 @@
 #include "MapRenderer.h"
+#include "ElementRenderer.h"
+#include "ZoneLabels.h"
 #include <imgui.h>
 #include <GLFW/glfw3.h>
 #include <GL/gl.h>
@@ -136,6 +138,14 @@ void MapRenderer::Render(float windowWidth, float windowHeight) {
                 ScreenToWorld(io.MousePos.x - canvas_p0.x, io.MousePos.y - canvas_p0.y, worldX, worldY);
                 AddMarker(worldX, worldY, 1, "Custom Marker");
             }
+        }
+        
+        // Render Vulnova elements and zone labels on the same canvas
+        if (m_elementRenderer) {
+            m_elementRenderer->Render(canvas_sz.x, canvas_sz.y, m_zoom, m_panX, m_panY);
+        }
+        if (m_zoneLabelsRenderer) {
+            m_zoneLabelsRenderer->Render(canvas_sz.x, canvas_sz.y, m_zoom, m_panX, m_panY);
         }
     }
     ImGui::End();

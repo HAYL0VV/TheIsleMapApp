@@ -46,38 +46,38 @@ void ZoneLabelsRenderer::LoadLabelsFromJson(const std::string& jsonPath) {
     std::cout << "Loaded " << m_zoneLabels.size() << " zone labels\\n";
 }
 
-void ZoneLabelsRenderer::Render(float mapWidth, float mapHeight, float zoomLevel, float offsetX, float offsetY) {
+void ZoneLabelsRenderer::Render(ImVec2 canvas_p0, ImVec2 canvas_sz, float zoom, float panX, float panY) {
     if (!m_labelsVisible) return;
     
     // Get ImGui draw list for rendering
     ImDrawList* drawList = ImGui::GetWindowDrawList();
     if (!drawList) return;
     
-    ImVec2 windowPos = ImGui::GetWindowPos();
-    ImVec2 windowSize = ImGui::GetWindowSize();
+    // Canvas bounds for culling
+    ImVec2 canvas_p1 = ImVec2(canvas_p0.x + canvas_sz.x, canvas_p0.y + canvas_sz.y);
     
     // Render each visible label
     for (const ZoneLabel& label : m_zoneLabels) {
         if (!label.visible) continue;
         
-        // Convert world coordinates to screen coordinates
-        float screenX = windowPos.x + (label.x + offsetX) * zoomLevel + windowSize.x * 0.5f;
-        float screenY = windowPos.y + (label.y + offsetY) * zoomLevel + windowSize.y * 0.5f;
-        
-        // Check if label is visible on screen
-        ImVec2 textSize = ImGui::CalcTextSize(label.name.c_str());
-        if (screenX < windowPos.x - textSize.x || screenX > windowPos.x + windowSize.x + textSize.x ||
-            screenY < windowPos.y - textSize.y || screenY > windowPos.y + windowSize.y + textSize.y) {
-            continue;
-        }
+        // Convert world coordinates to screen coordinates using MapRenderer's transform
+        // screen = canvas_p0 + pan + world_pos * zoom
+        float screenX = canvas_p0.x + panX + label.x * zoom;
+        float screenY = canvas_p0.y + panY + label.y * zoom;
         
         // Get label color and font size
         unsigned int color = GetLabelColor(label.color);
-        float fontSize = GetFontSize(label.size, zoomLevel);
+        float fontSize = GetFontSize(label.size, zoom);
         ImFont* font = ImGui::GetFont();
         
-        // Draw text with outline for better visibility
+        // Check if label is visible within canvas bounds
         ImVec2 scaledTextSize = font->CalcTextSizeA(fontSize, FLT_MAX, 0.0f, label.name.c_str());
+        if (screenX < canvas_p0.x - scaledTextSize.x || screenX > canvas_p1.x + scaledTextSize.x ||
+            screenY < canvas_p0.y - scaledTextSize.y || screenY > canvas_p1.y + scaledTextSize.y) {
+            continue;
+        }
+        
+        // Center text position
         ImVec2 textPos(screenX - scaledTextSize.x * 0.5f, screenY - scaledTextSize.y * 0.5f);
         
         // Draw black outline using proper font and size

@@ -39,6 +39,7 @@ private:
     
     bool LoadTexture(const std::string& path, GLuint& textureId);
     void DrawElement(const Element& element, float screenX, float screenY, float iconSize);
+    unsigned int GetElementColor(const std::string& iconPath, const std::string& category);
     
     static std::vector<Element> s_emptyVector;
 };

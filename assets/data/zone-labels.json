@@ -2,113 +2,113 @@
   "zones": [
     {
       "name": "North Bay",
-      "x": 1250,
-      "y": 300,
+      "x": -100,
+      "y": -250,
       "color": "cyan",
       "size": "large"
     },
     {
       "name": "South Bay",  
-      "x": 1900,
-      "y": 2100,
+      "x": 150,
+      "y": 250,
       "color": "cyan",
       "size": "large"
     },
     {
       "name": "East Bay",
-      "x": 2200,
-      "y": 800,
+      "x": 200,
+      "y": -100,
       "color": "cyan", 
       "size": "large"
     },
     {
       "name": "West Ridge",
-      "x": 400,
-      "y": 600,
+      "x": -200,
+      "y": -50,
       "color": "white",
       "size": "medium"
     },
     {
       "name": "North Plains",
-      "x": 1000,
-      "y": 400,
+      "x": 50,
+      "y": -200,
       "color": "white",
       "size": "medium"
     },
     {
       "name": "Central Dome",
-      "x": 1250,
-      "y": 1200,
+      "x": 0,
+      "y": 0,
       "color": "red",
       "size": "large"
     },
     {
       "name": "Northern Swamps",
-      "x": 800,
-      "y": 600,
+      "x": -150,
+      "y": -100,
       "color": "green",
       "size": "medium"
     },
     {
       "name": "Northern Beach",
-      "x": 1600,
-      "y": 200,
+      "x": 100,
+      "y": -150,
       "color": "yellow",
       "size": "medium"
     },
     {
       "name": "Southern Beach",
-      "x": 1600,
-      "y": 2200,
+      "x": 120,
+      "y": 200,
       "color": "yellow",
       "size": "medium"
     },
     {
       "name": "Southern Dunes",
-      "x": 1400,
-      "y": 1900,
+      "x": 80,
+      "y": 150,
       "color": "yellow",
       "size": "medium"
     },
     {
       "name": "Sand Coast",
-      "x": 1100,
-      "y": 2200,
+      "x": -50,
+      "y": 180,
       "color": "yellow",
       "size": "medium"
     },
     {
       "name": "East Coast",
-      "x": 2300,
-      "y": 1400,
+      "x": 220,
+      "y": 80,
       "color": "white",
       "size": "medium"
     },
     {
       "name": "West Atoll",
-      "x": 200,
-      "y": 1000,
+      "x": -150,
+      "y": 120,
       "color": "cyan",
       "size": "medium"
     },
     {
       "name": "Dry River",
-      "x": 600,
-      "y": 1400,
+      "x": 80,
+      "y": 180,
       "color": "blue",
       "size": "small"
     },
     {
       "name": "North Lake",
-      "x": 1400,
-      "y": 500,
+      "x": 120,
+      "y": -80,
       "color": "blue",
       "size": "small"
     },
     {
       "name": "East Lake",
-      "x": 1800,
-      "y": 900,
+      "x": 150,
+      "y": 60,
       "color": "blue", 
       "size": "small"
     },
@@ -121,22 +121,22 @@
     },
     {
       "name": "Gateway North",
-      "x": 1200,
-      "y": 600,
+      "x": 60,
+      "y": -120,
       "color": "white",
       "size": "small"
     },
     {
       "name": "Gateway South", 
-      "x": 1300,
-      "y": 1600,
+      "x": 80,
+      "y": 140,
       "color": "white",
       "size": "small"
     },
     {
       "name": "West Pool",
-      "x": 300,
-      "y": 1300,
+      "x": -100,
+      "y": 160,
       "color": "blue",
       "size": "small"
     }

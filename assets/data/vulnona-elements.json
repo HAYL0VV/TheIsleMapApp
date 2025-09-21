@@ -1,30 +1,30 @@
 {
   "animals_terrestrial": [
-    {"name": "Cerf - Nord Plains", "x": 1000, "y": 400, "icon": "deer.png"},
-    {"name": "Sanglier - West Ridge", "x": 500, "y": 700, "icon": "boar.png"},
-    {"name": "Lapin - East Coast", "x": 2000, "y": 1200, "icon": "rabbit.png"},
-    {"name": "Renard - Central Zone", "x": 1300, "y": 1000, "icon": "fox.png"}
+    {"name": "Cerf", "x": -100, "y": -200, "icon": "deer.png"},
+    {"name": "Sanglier", "x": -300, "y": 100, "icon": "boar.png"},
+    {"name": "Lapin", "x": 200, "y": -150, "icon": "rabbit.png"},
+    {"name": "Renard", "x": 50, "y": 150, "icon": "fox.png"}
   ],
   "animals_aquatic": [
-    {"name": "Poisson - North Bay", "x": 1400, "y": 500, "icon": "fish.png"},
-    {"name": "Tortue - South Bay", "x": 1800, "y": 1900, "icon": "turtle.png"},
-    {"name": "Grenouille - West Lake", "x": 700, "y": 900, "icon": "frog.png"}
+    {"name": "Poisson", "x": -50, "y": -100, "icon": "fish.png"},
+    {"name": "Tortue", "x": 100, "y": 200, "icon": "turtle.png"},
+    {"name": "Grenouille", "x": -200, "y": 50, "icon": "frog.png"}
   ],
   "fruits": [
-    {"name": "Pomme - Northern Swamps", "x": 800, "y": 600, "icon": "apple.png"},
-    {"name": "Baie - Southern Dunes", "x": 1400, "y": 1800, "icon": "berry.png"},
-    {"name": "Orange - East Lake", "x": 1700, "y": 900, "icon": "orange.png"}
+    {"name": "Pomme", "x": -150, "y": 80, "icon": "apple.png"},
+    {"name": "Baie", "x": 150, "y": -80, "icon": "berry.png"},
+    {"name": "Orange", "x": 250, "y": 120, "icon": "orange.png"}
   ],
   "nuts": [
-    {"name": "Gland - Central Dome", "x": 1250, "y": 1200, "icon": "acorn.png"},
-    {"name": "Noix - West Pool", "x": 400, "y": 1300, "icon": "walnut.png"}
+    {"name": "Gland", "x": 20, "y": -50, "icon": "acorn.png"},
+    {"name": "Noix", "x": -80, "y": 180, "icon": "walnut.png"}
   ],
   "vegetables": [
-    {"name": "Champignon - Northern Beach", "x": 1600, "y": 300, "icon": "mushroom.png"},
-    {"name": "Racine - Southern Beach", "x": 1500, "y": 2100, "icon": "root.png"}
+    {"name": "Champignon", "x": 180, "y": -30, "icon": "mushroom.png"},
+    {"name": "Racine", "x": -120, "y": -180, "icon": "root.png"}
   ],
   "flowers": [
-    {"name": "Rose - Gateway North", "x": 1200, "y": 600, "icon": "rose.png"},
-    {"name": "Lis - Gateway South", "x": 1300, "y": 1600, "icon": "lily.png"}
+    {"name": "Rose", "x": 80, "y": 100, "icon": "rose.png"},
+    {"name": "Lis", "x": -60, "y": -120, "icon": "lily.png"}
   ]
 }

@@ -74,22 +74,24 @@ void ZoneLabelsRenderer::Render(float mapWidth, float mapHeight, float zoomLevel
         // Get label color and font size
         unsigned int color = GetLabelColor(label.color);
         float fontSize = GetFontSize(label.size, zoomLevel);
+        ImFont* font = ImGui::GetFont();
         
         // Draw text with outline for better visibility
-        ImVec2 textPos(screenX - textSize.x * 0.5f, screenY - textSize.y * 0.5f);
+        ImVec2 scaledTextSize = font->CalcTextSizeA(fontSize, FLT_MAX, 0.0f, label.name.c_str());
+        ImVec2 textPos(screenX - scaledTextSize.x * 0.5f, screenY - scaledTextSize.y * 0.5f);
         
-        // Draw black outline
+        // Draw black outline using proper font and size
         for (int dx = -1; dx <= 1; dx++) {
             for (int dy = -1; dy <= 1; dy++) {
                 if (dx != 0 || dy != 0) {
                     ImVec2 outlinePos(textPos.x + dx, textPos.y + dy);
-                    drawList->AddText(outlinePos, IM_COL32(0, 0, 0, 255), label.name.c_str());
+                    drawList->AddText(font, fontSize, outlinePos, IM_COL32(0, 0, 0, 255), label.name.c_str());
                 }
             }
         }
         
-        // Draw main text
-        drawList->AddText(textPos, color, label.name.c_str());
+        // Draw main text with proper font and size
+        drawList->AddText(font, fontSize, textPos, color, label.name.c_str());
     }
 }
 

@@ -142,10 +142,10 @@ void MapRenderer::Render(float windowWidth, float windowHeight) {
         
         // Render Vulnova elements and zone labels on the same canvas
         if (m_elementRenderer) {
-            m_elementRenderer->Render(canvas_sz.x, canvas_sz.y, m_zoom, m_panX, m_panY);
+            m_elementRenderer->Render(canvas_p0, canvas_sz, m_zoom, m_panX, m_panY);
         }
         if (m_zoneLabelsRenderer) {
-            m_zoneLabelsRenderer->Render(canvas_sz.x, canvas_sz.y, m_zoom, m_panX, m_panY);
+            m_zoneLabelsRenderer->Render(canvas_p0, canvas_sz, m_zoom, m_panX, m_panY);
         }
     }
     ImGui::End();

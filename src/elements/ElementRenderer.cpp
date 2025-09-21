@@ -78,17 +78,17 @@ bool ElementRenderer::LoadTexture(const std::string& path, GLuint& textureId) {
     return true;
 }
 
-void ElementRenderer::Render(float mapWidth, float mapHeight, float zoomLevel, float offsetX, float offsetY) {
+void ElementRenderer::Render(ImVec2 canvas_p0, ImVec2 canvas_sz, float zoom, float panX, float panY) {
     // Get ImGui draw list for rendering
     ImDrawList* drawList = ImGui::GetWindowDrawList();
     if (!drawList) return;
     
-    ImVec2 windowPos = ImGui::GetWindowPos();
-    ImVec2 windowSize = ImGui::GetWindowSize();
-    
     // Icon size based on zoom level
-    float iconSize = 16.0f * zoomLevel;
+    float iconSize = 16.0f * zoom;
     iconSize = std::max(8.0f, std::min(iconSize, 64.0f));
+    
+    // Canvas bounds for culling
+    ImVec2 canvas_p1 = ImVec2(canvas_p0.x + canvas_sz.x, canvas_p0.y + canvas_sz.y);
     
     // Render each visible category
     for (const auto& categoryPair : m_elementsByCategory) {
@@ -98,22 +98,23 @@ void ElementRenderer::Render(float mapWidth, float mapHeight, float zoomLevel, f
         if (!GetCategoryVisibility(category)) continue;
         
         for (const Element& element : elements) {
-            if (!element.visible) continue; // No texture check needed for colored circles
+            if (!element.visible) continue;
             
-            // Convert world coordinates to screen coordinates
-            float screenX = windowPos.x + (element.x + offsetX) * zoomLevel + windowSize.x * 0.5f;
-            float screenY = windowPos.y + (element.y + offsetY) * zoomLevel + windowSize.y * 0.5f;
+            // Convert world coordinates to screen coordinates using MapRenderer's transform
+            // screen = canvas_p0 + pan + world_pos * zoom
+            float screenX = canvas_p0.x + panX + element.x * zoom;
+            float screenY = canvas_p0.y + panY + element.y * zoom;
             
-            // Check if icon is visible on screen
-            if (screenX < windowPos.x - iconSize || screenX > windowPos.x + windowSize.x + iconSize ||
-                screenY < windowPos.y - iconSize || screenY > windowPos.y + windowSize.y + iconSize) {
+            // Check if icon is visible within canvas bounds
+            if (screenX < canvas_p0.x - iconSize || screenX > canvas_p1.x + iconSize ||
+                screenY < canvas_p0.y - iconSize || screenY > canvas_p1.y + iconSize) {
                 continue;
             }
             
             // Get color based on element category and type
             unsigned int color = GetElementColor(element.iconPath, category);
             
-            // Draw colored circle instead of texture
+            // Draw colored circle
             ImVec2 center(screenX, screenY);
             float radius = iconSize * 0.4f;
             drawList->AddCircleFilled(center, radius, color);

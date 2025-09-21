@@ -4,6 +4,7 @@
 #include <memory>
 #include <unordered_map>
 #include <GL/gl.h>
+#include <imgui.h>
 
 struct Element {
     std::string name;
@@ -23,7 +24,7 @@ public:
     
     bool Initialize();
     void LoadElementsFromJson(const std::string& jsonPath);
-    void Render(float mapWidth, float mapHeight, float zoomLevel, float offsetX, float offsetY);
+    void Render(ImVec2 canvas_p0, ImVec2 canvas_sz, float zoom, float panX, float panY);
     
     // Category visibility controls
     void SetCategoryVisibility(const std::string& category, bool visible);

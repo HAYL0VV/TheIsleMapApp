@@ -3,6 +3,7 @@
 #include <string>
 #include <memory>
 #include <unordered_map>
+#include <imgui.h>
 
 struct ZoneLabel {
     std::string name;
@@ -22,7 +23,7 @@ public:
     
     bool Initialize();
     void LoadLabelsFromJson(const std::string& jsonPath);
-    void Render(float mapWidth, float mapHeight, float zoomLevel, float offsetX, float offsetY);
+    void Render(ImVec2 canvas_p0, ImVec2 canvas_sz, float zoom, float panX, float panY);
     
     // Visibility controls
     void SetLabelsVisible(bool visible);
