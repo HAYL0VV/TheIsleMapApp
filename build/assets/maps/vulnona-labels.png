@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="Content-Type"	content="text/html; charset=UTF-8">
+	<meta name="robots" content="noindex,nofollow" />
+	<link rel="stylesheet" href="/_error/index.css" type="text/css" />
+	<title>404 Not Found</title>
+</head>
+<body>
+
+<div id="header">
+	<div id="HPname">Vulnona.com</div>
+	<hr class="nocss" />
+</div>
+
+
+<table><tr><td>
+<div id="main">
+
+	<h1>404 error / Not Found</h1>
+
+	<div id="description">
+		<strong>
+		<script type="text/javascript">
+			<!--
+				url=(document.URL).replace(/#.*$/,'');
+				document.write(''+url+' が見つかりません。');
+			// -->
+		</script>
+		<noscript>URLが間違っています。</noscript>
+		</strong><br />
+
+		<div class="indent">
+			削除されたか、元から存在しないファイル・ディレクトリです。<br />
+			<br />
+
+			※ ファイルの存在を隠したい場合などに、403ではなく404を返す設定になっている事があります。<br />
+
+		</div>
+
+	</div>
+
+</div>
+</td></tr></table>
+
+
+<div id="footer">
+	<hr class="nocss" />
+	This server is provided by Ciro / Coco.N
+</div>
+
+</body>
+</html>

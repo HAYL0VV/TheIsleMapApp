@@ -5,7 +5,7 @@
 #include <json/json.h>
 
 #define STB_IMAGE_IMPLEMENTATION
-#include <stb_image.h>
+#include "../external/stb/stb_image.h"
 
 std::vector<Element> ElementRenderer::s_emptyVector;
 
@@ -63,8 +63,9 @@ void ElementRenderer::LoadElementsFromJson(const std::string& jsonPath) {
                 Element element(name, x, y, iconPath);
                 
                 // Load texture for this element
-                LoadTexture(iconPath, element.textureId);
-                elements.push_back(element);
+                if (LoadTexture(iconPath, element.textureId)) {
+                    elements.push_back(element);
+                }
             }
             
             m_elementsByCategory[category] = std::move(elements);
@@ -144,7 +145,7 @@ void ElementRenderer::Render(float mapWidth, float mapHeight, float zoomLevel, f
             ImVec2 iconPos(screenX - iconSize * 0.5f, screenY - iconSize * 0.5f);
             ImVec2 iconEnd(screenX + iconSize * 0.5f, screenY + iconSize * 0.5f);
             
-            drawList->AddImage(reinterpret_cast<ImTextureID>(element.textureId), 
+            drawList->AddImage(static_cast<ImTextureID>(element.textureId), 
                              iconPos, iconEnd, ImVec2(0, 0), ImVec2(1, 1));
             
             // Add tooltip on hover (if close enough to mouse)

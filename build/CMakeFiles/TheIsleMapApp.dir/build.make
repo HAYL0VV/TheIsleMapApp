@@ -97,10 +97,24 @@ CMakeFiles/TheIsleMapApp.dir/src/coordinates/CoordinateSystem.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TheIsleMapApp.dir/src/coordinates/CoordinateSystem.cpp.s"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/runner/workspace/src/coordinates/CoordinateSystem.cpp -o CMakeFiles/TheIsleMapApp.dir/src/coordinates/CoordinateSystem.cpp.s
 
+CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
+CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o: /home/runner/workspace/src/elements/ElementRenderer.cpp
+CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o"
+	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o -c /home/runner/workspace/src/elements/ElementRenderer.cpp
+
+CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.i"
+	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/runner/workspace/src/elements/ElementRenderer.cpp > CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.i
+
+CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.s"
+	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/runner/workspace/src/elements/ElementRenderer.cpp -o CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.s
+
 CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o: /home/runner/workspace/src/main.cpp
 CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o -c /home/runner/workspace/src/main.cpp
 
 CMakeFiles/TheIsleMapApp.dir/src/main.cpp.i: cmake_force
@@ -114,7 +128,7 @@ CMakeFiles/TheIsleMapApp.dir/src/main.cpp.s: cmake_force
 CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o: /home/runner/workspace/src/map/MapRenderer.cpp
 CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o -c /home/runner/workspace/src/map/MapRenderer.cpp
 
 CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.i: cmake_force
@@ -128,7 +142,7 @@ CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.s: cmake_force
 CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o: /home/runner/workspace/src/overlay/OverlayManager.cpp
 CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o -c /home/runner/workspace/src/overlay/OverlayManager.cpp
 
 CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.i: cmake_force
@@ -142,7 +156,7 @@ CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.s: cmake_force
 CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o: /home/runner/workspace/src/ui/UIManager.cpp
 CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.o -c /home/runner/workspace/src/ui/UIManager.cpp
 
 CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.i: cmake_force
@@ -156,7 +170,7 @@ CMakeFiles/TheIsleMapApp.dir/src/ui/UIManager.cpp.s: cmake_force
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.o: /home/runner/workspace/external/imgui/imgui.cpp
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.o -c /home/runner/workspace/external/imgui/imgui.cpp
 
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.i: cmake_force
@@ -170,7 +184,7 @@ CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui.cpp.s: cmake_force
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.o: /home/runner/workspace/external/imgui/imgui_demo.cpp
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.o -c /home/runner/workspace/external/imgui/imgui_demo.cpp
 
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.i: cmake_force
@@ -184,7 +198,7 @@ CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_demo.cpp.s: cmake_force
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.o: /home/runner/workspace/external/imgui/imgui_draw.cpp
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.o -c /home/runner/workspace/external/imgui/imgui_draw.cpp
 
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.i: cmake_force
@@ -198,7 +212,7 @@ CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_draw.cpp.s: cmake_force
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.o: /home/runner/workspace/external/imgui/imgui_tables.cpp
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.o -c /home/runner/workspace/external/imgui/imgui_tables.cpp
 
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.i: cmake_force
@@ -212,7 +226,7 @@ CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_tables.cpp.s: cmake_force
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.o: /home/runner/workspace/external/imgui/imgui_widgets.cpp
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.o -c /home/runner/workspace/external/imgui/imgui_widgets.cpp
 
 CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.i: cmake_force
@@ -226,7 +240,7 @@ CMakeFiles/TheIsleMapApp.dir/external/imgui/imgui_widgets.cpp.s: cmake_force
 CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.o: /home/runner/workspace/external/imgui/backends/imgui_impl_glfw.cpp
 CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.o -c /home/runner/workspace/external/imgui/backends/imgui_impl_glfw.cpp
 
 CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.i: cmake_force
@@ -240,7 +254,7 @@ CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_glfw.cpp.s: cmak
 CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.o: CMakeFiles/TheIsleMapApp.dir/flags.make
 CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.o: /home/runner/workspace/external/imgui/backends/imgui_impl_opengl3.cpp
 CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.o: CMakeFiles/TheIsleMapApp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.o"
 	/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.o -MF CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.o.d -o CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.o -c /home/runner/workspace/external/imgui/backends/imgui_impl_opengl3.cpp
 
 CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.i: cmake_force
@@ -255,6 +269,7 @@ CMakeFiles/TheIsleMapApp.dir/external/imgui/backends/imgui_impl_opengl3.cpp.s: c
 TheIsleMapApp_OBJECTS = \
 "CMakeFiles/TheIsleMapApp.dir/src/Application.cpp.o" \
 "CMakeFiles/TheIsleMapApp.dir/src/coordinates/CoordinateSystem.cpp.o" \
+"CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o" \
 "CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o" \
 "CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o" \
 "CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o" \
@@ -272,6 +287,7 @@ TheIsleMapApp_EXTERNAL_OBJECTS =
 
 TheIsleMapApp: CMakeFiles/TheIsleMapApp.dir/src/Application.cpp.o
 TheIsleMapApp: CMakeFiles/TheIsleMapApp.dir/src/coordinates/CoordinateSystem.cpp.o
+TheIsleMapApp: CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o
 TheIsleMapApp: CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o
 TheIsleMapApp: CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o
 TheIsleMapApp: CMakeFiles/TheIsleMapApp.dir/src/overlay/OverlayManager.cpp.o
@@ -287,7 +303,7 @@ TheIsleMapApp: CMakeFiles/TheIsleMapApp.dir/build.make
 TheIsleMapApp: /nix/store/dxp9ffxm50hj300xvzwhsllwgjwxvwpp-libGL-1.7.0/lib/libGLX.so
 TheIsleMapApp: /nix/store/dxp9ffxm50hj300xvzwhsllwgjwxvwpp-libGL-1.7.0/lib/libOpenGL.so
 TheIsleMapApp: CMakeFiles/TheIsleMapApp.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Linking CXX executable TheIsleMapApp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/runner/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Linking CXX executable TheIsleMapApp"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/TheIsleMapApp.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

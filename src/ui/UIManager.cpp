@@ -1,6 +1,7 @@
 #include "UIManager.h"
 #include "MapRenderer.h"
 #include "CoordinateSystem.h"
+#include "ElementRenderer.h"
 #include <imgui.h>
 #include <iostream>
 
@@ -193,12 +194,32 @@ void UIManager::RenderLayerControls() {
             m_mapRenderer->SetLayerVisibility("structures", m_showStructuresLayer);
         }
         
-        ImGui::BeginDisabled(); // Disabled - needs different implementation 
-        bool vulnonaEnabled = false;
-        ImGui::Checkbox("Labels Région", &vulnonaEnabled);
-        ImGui::EndDisabled();
-        ImGui::SameLine();
-        ImGui::TextDisabled("(En développement)");
+        ImGui::Separator();
+        ImGui::Text("Éléments Vulnona:");
+        
+        if (ImGui::Checkbox("Animaux terrestres", &m_showAnimalsLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("animals_terrestrial", m_showAnimalsLayer);
+        }
+        
+        if (ImGui::Checkbox("Animaux aquatiques", &m_showAquaticLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("animals_aquatic", m_showAquaticLayer);
+        }
+        
+        if (ImGui::Checkbox("Fruits", &m_showFruitsLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("fruits", m_showFruitsLayer);
+        }
+        
+        if (ImGui::Checkbox("Noix", &m_showNutsLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("nuts", m_showNutsLayer);
+        }
+        
+        if (ImGui::Checkbox("Végétables", &m_showVegetablesLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("vegetables", m_showVegetablesLayer);
+        }
+        
+        if (ImGui::Checkbox("Fleurs", &m_showFlowersLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("flowers", m_showFlowersLayer);
+        }
     }
     ImGui::End();
 }

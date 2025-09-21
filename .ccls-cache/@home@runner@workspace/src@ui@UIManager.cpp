@@ -1,7 +1,7 @@
 #include "UIManager.h"
 #include "MapRenderer.h"
 #include "CoordinateSystem.h"
-#include <imgui/imgui.h>
+#include <imgui.h>
 #include <iostream>
 
 UIManager::UIManager() = default;
@@ -192,6 +192,33 @@ void UIManager::RenderLayerControls() {
         if (ImGui::Checkbox("Structures", &m_showStructuresLayer) && m_mapRenderer) {
             m_mapRenderer->SetLayerVisibility("structures", m_showStructuresLayer);
         }
+        
+        ImGui::Separator();
+        ImGui::Text("Éléments Vulnona:");
+        
+        if (ImGui::Checkbox("Animaux terrestres", &m_showAnimalsLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("animals_terrestrial", m_showAnimalsLayer);
+        }
+        
+        if (ImGui::Checkbox("Animaux aquatiques", &m_showAquaticLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("animals_aquatic", m_showAquaticLayer);
+        }
+        
+        if (ImGui::Checkbox("Fruits", &m_showFruitsLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("fruits", m_showFruitsLayer);
+        }
+        
+        if (ImGui::Checkbox("Noix", &m_showNutsLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("nuts", m_showNutsLayer);
+        }
+        
+        if (ImGui::Checkbox("Végétables", &m_showVegetablesLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("vegetables", m_showVegetablesLayer);
+        }
+        
+        if (ImGui::Checkbox("Fleurs", &m_showFlowersLayer) && m_elementRenderer) {
+            m_elementRenderer->SetCategoryVisibility("flowers", m_showFlowersLayer);
+        }
     }
     ImGui::End();
 }
@@ -208,29 +235,94 @@ void UIManager::RenderMarkerControls() {
             m_mapRenderer->ClearCustomMarkers();
         }
         
-        ImGui::Text("Right-click on map to add marker");
-        ImGui::Text("Middle-click and drag to pan");
-        ImGui::Text("Mouse wheel to zoom");
+        ImGui::Text("Clic droit: ajouter marqueur");
+        ImGui::Text("Clic gauche + glisser: déplacer");
+        ImGui::Text("Molette souris: zoomer/dézoomer");
+        ImGui::Text("Zoom actuel: %.2fx", m_mapRenderer ? m_mapRenderer->GetZoom() : 1.0f);
     }
     ImGui::End();
 }
 
 void UIManager::RenderCoordinateInput() {
-    ImGui::SetNextWindowSize(ImVec2(300, 120), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(ImVec2(320, 220), ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowPos(ImVec2(500, 400), ImGuiCond_FirstUseEver);
     
     if (ImGui::Begin("Coordinate Input", nullptr, ImGuiWindowFlags_NoCollapse)) {
-        ImGui::Text("Manual Coordinates:");
-        ImGui::InputText("##coords", m_manualCoordinates, sizeof(m_manualCoordinates));
-        ImGui::SameLine();
+        // Coordinate source selection
+        ImGui::Text("Source de coordonnées:");
+        static int sourceSelection = 0; // 0=Manual, 1=Clipboard, 2=Memory, 3=OCR
+        const char* sources[] = { "Manuel", "Presse-papier", "Mémoire", "OCR" };
         
-        if (ImGui::Button("Go") && m_coordinateSystem) {
-            Coordinates coords;
-            if (m_coordinateSystem->ParseCoordinates(m_manualCoordinates, coords)) {
-                m_coordinateSystem->SetManualCoordinates(coords);
+        if (ImGui::Combo("##source", &sourceSelection, sources, IM_ARRAYSIZE(sources))) {
+            if (m_coordinateSystem) {
+                m_coordinateSystem->SetCoordinateSource(static_cast<CoordinateSystem::CoordinateSource>(sourceSelection));
             }
         }
         
+        // Clipboard interval setting (only show when Clipboard is selected)
+        if (sourceSelection == 1 && m_coordinateSystem) {
+            ImGui::Spacing();
+            static int clipboardInterval = 20;
+            clipboardInterval = m_coordinateSystem->GetClipboardInterval();
+            
+            ImGui::Text("Intervalle de détection:");
+            ImGui::SetNextItemWidth(200);
+            if (ImGui::SliderInt("##interval", &clipboardInterval, 1, 120, "%d secondes")) {
+                m_coordinateSystem->SetClipboardInterval(clipboardInterval);
+            }
+            
+            // Quick preset buttons
+            ImGui::Text("Raccourcis:");
+            if (ImGui::Button("5s")) {
+                clipboardInterval = 5;
+                m_coordinateSystem->SetClipboardInterval(5);
+            }
+            ImGui::SameLine();
+            if (ImGui::Button("10s")) {
+                clipboardInterval = 10;
+                m_coordinateSystem->SetClipboardInterval(10);
+            }
+            ImGui::SameLine();
+            if (ImGui::Button("20s")) {
+                clipboardInterval = 20;
+                m_coordinateSystem->SetClipboardInterval(20);
+            }
+            ImGui::SameLine();
+            if (ImGui::Button("60s")) {
+                clipboardInterval = 60;
+                m_coordinateSystem->SetClipboardInterval(60);
+            }
+        }
+        
+        ImGui::Separator();
+        
+        // Manual input (only show if Manual is selected)
+        if (sourceSelection == 0) {
+            ImGui::Text("Coordonnées manuelles:");
+            ImGui::InputText("##coords", m_manualCoordinates, sizeof(m_manualCoordinates));
+            ImGui::SameLine();
+            
+            if (ImGui::Button("Go") && m_coordinateSystem) {
+                Coordinates coords;
+                if (m_coordinateSystem->ParseCoordinates(m_manualCoordinates, coords)) {
+                    m_coordinateSystem->SetManualCoordinates(coords);
+                }
+            }
+        } else {
+            // Auto-update status
+            if (m_coordinateSystem) {
+                bool isAutoRunning = m_coordinateSystem->IsAutoUpdateRunning();
+                ImGui::Text("Détection automatique: %s", isAutoRunning ? "ACTIVE" : "INACTIVE");
+                
+                if (sourceSelection == 1) {
+                    int interval = m_coordinateSystem->GetClipboardInterval();
+                    ImGui::Text("Vérifie le presse-papier toutes les %ds", interval);
+                    ImGui::Text("Copiez vos coords depuis The Isle (Tab)");
+                }
+            }
+        }
+        
+        ImGui::Separator();
         ImGui::Text("Format: X: -123.45 Y: 678.90");
     }
     ImGui::End();

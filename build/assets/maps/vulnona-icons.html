@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="Content-Type"	content="text/html; charset=UTF-8">
+	<meta name="robots" content="noindex,nofollow" />
+	<link rel="stylesheet" href="/_error/index.css" type="text/css" />
+	<title>403 Forbidden</title>
+</head>
+<body>
+
+<div id="header">
+	<div id="HPname">Vulnona.com</div>
+	<hr class="nocss" />
+</div>
+
+
+<table><tr><td>
+<div id="main">
+
+	<h1>403 error / Forbidden</h1>
+
+	<div id="description">
+		<strong>
+		<script type="text/javascript">
+			<!--
+				url=(document.URL).replace(/#.*$/,'');
+				document.write(''+url+' へのアクセスが拒否されました。');
+			// -->
+		</script>
+		<noscript>アクセスが拒否されました。</noscript>
+		</strong><br />
+		<script type="text/javascript">
+		<!--
+			document.write('Referer: ');
+		//	if(document.referrer){document.write('<a href="'+document.referrer+'">'+document.referrer+'</a>');}
+			if(document.referrer){document.write(''+document.referrer+'');}
+			else{document.write('(none)');}
+		// -->
+		</script>
+
+		<div class="indent" >
+			アクセスが禁止されているか、アクセス条件を満たしていません。<br />
+			通常以外の方法でアクセスしていませんか？<br />
+			
+			<div class="indent" style="color:#069;">
+				403になる主な理由
+<pre>
+　1. 未認証　　　　　　⇒　認証が必要なエリアに直接アクセスした
+　2. リファラ規制　　　⇒　直リン防止網に引っかかった　(一部ディレクトリで実施)
+　3. インデックス不明　⇒　/で終わるURLでアクセスしたがindexが無かった
+　4. 閲覧禁止ファイル　⇒　閲覧が許可されていないファイルやディレクトリ
+　5. フィルタリング　　⇒　IPフィルタリング、一時的なSPAM判定など　(例：連続した認証失敗)
+</pre>
+			</div>
+
+			詳しくはサーバー管理者 ( admin&#64;vulnona.com ) までお尋ね下さい。<br />
+		</div>	
+	</div>
+
+</div>
+</td></tr></table>
+
+
+<div id="footer">
+	<hr class="nocss" />
+	This server is provided by Ciro / Coco.N
+</div>
+
+</body>
+</html>

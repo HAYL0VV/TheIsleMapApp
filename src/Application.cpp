@@ -97,6 +97,7 @@ bool Application::Initialize() {
     // Connect components
     m_uiManager->SetMapRenderer(m_mapRenderer.get());
     m_uiManager->SetCoordinateSystem(m_coordinateSystem.get());
+    m_uiManager->SetElementRenderer(m_elementRenderer.get());
     m_overlayManager->SetMapRenderer(m_mapRenderer.get());
     
     // Set up UI callbacks
@@ -161,6 +162,13 @@ void Application::Render() {
     
     // Render map (will be in ImGui window)
     m_mapRenderer->Render(static_cast<float>(display_w), static_cast<float>(display_h));
+    
+    // Render elements on the map
+    // TODO: Get proper zoom/offset values from MapRenderer
+    if (m_elementRenderer && ImGui::Begin("Map Viewer")) {
+        m_elementRenderer->Render(static_cast<float>(display_w), static_cast<float>(display_h), 1.0f, 0.0f, 0.0f);
+        ImGui::End();
+    }
     
     // Render UI
     m_uiManager->Render();

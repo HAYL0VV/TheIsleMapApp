@@ -17,6 +17,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/TheIsleMapApp.dir/src/Application.cpp.o.d"
   "CMakeFiles/TheIsleMapApp.dir/src/coordinates/CoordinateSystem.cpp.o"
   "CMakeFiles/TheIsleMapApp.dir/src/coordinates/CoordinateSystem.cpp.o.d"
+  "CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o"
+  "CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o.d"
   "CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o"
   "CMakeFiles/TheIsleMapApp.dir/src/main.cpp.o.d"
   "CMakeFiles/TheIsleMapApp.dir/src/map/MapRenderer.cpp.o"

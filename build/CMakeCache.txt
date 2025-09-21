@@ -290,6 +290,9 @@ TheIsleMapApp_SOURCE_DIR:STATIC=/home/runner/workspace
 //Path to a library.
 pkgcfg_lib_GLFW3_glfw:FILEPATH=/nix/store/y60yyg91l6wx0x0bv9z0wz3rs5bsxnqh-glfw-3.4/lib/libglfw.so
 
+//Path to a library.
+pkgcfg_lib_JSONCPP_jsoncpp:FILEPATH=/nix/store/c31bq4g5wx90xpra85r9j7swagikyr69-jsoncpp-1.9.5/lib/libjsoncpp.so
+
 
 ########################
 # INTERNAL cache entries
@@ -481,6 +484,41 @@ GLFW3_glfw3_INCLUDEDIR:INTERNAL=
 GLFW3_glfw3_LIBDIR:INTERNAL=
 GLFW3_glfw3_PREFIX:INTERNAL=
 GLFW3_glfw3_VERSION:INTERNAL=
+JSONCPP_CFLAGS:INTERNAL=-I/nix/store/m0xb7zip21k6i0bvw5z1yl5dbk6153jn-jsoncpp-1.9.5-dev/include
+JSONCPP_CFLAGS_I:INTERNAL=
+JSONCPP_CFLAGS_OTHER:INTERNAL=
+JSONCPP_FOUND:INTERNAL=1
+JSONCPP_INCLUDEDIR:INTERNAL=/nix/store/m0xb7zip21k6i0bvw5z1yl5dbk6153jn-jsoncpp-1.9.5-dev/include
+JSONCPP_INCLUDE_DIRS:INTERNAL=/nix/store/m0xb7zip21k6i0bvw5z1yl5dbk6153jn-jsoncpp-1.9.5-dev/include
+JSONCPP_LDFLAGS:INTERNAL=-L/nix/store/c31bq4g5wx90xpra85r9j7swagikyr69-jsoncpp-1.9.5/lib;-ljsoncpp
+JSONCPP_LDFLAGS_OTHER:INTERNAL=
+JSONCPP_LIBDIR:INTERNAL=/nix/store/c31bq4g5wx90xpra85r9j7swagikyr69-jsoncpp-1.9.5/lib
+JSONCPP_LIBRARIES:INTERNAL=jsoncpp
+JSONCPP_LIBRARY_DIRS:INTERNAL=/nix/store/c31bq4g5wx90xpra85r9j7swagikyr69-jsoncpp-1.9.5/lib
+JSONCPP_LIBS:INTERNAL=
+JSONCPP_LIBS_L:INTERNAL=
+JSONCPP_LIBS_OTHER:INTERNAL=
+JSONCPP_LIBS_PATHS:INTERNAL=
+JSONCPP_MODULE_NAME:INTERNAL=jsoncpp
+JSONCPP_PREFIX:INTERNAL=/nix/store/c31bq4g5wx90xpra85r9j7swagikyr69-jsoncpp-1.9.5
+JSONCPP_STATIC_CFLAGS:INTERNAL=-I/nix/store/m0xb7zip21k6i0bvw5z1yl5dbk6153jn-jsoncpp-1.9.5-dev/include
+JSONCPP_STATIC_CFLAGS_I:INTERNAL=
+JSONCPP_STATIC_CFLAGS_OTHER:INTERNAL=
+JSONCPP_STATIC_INCLUDE_DIRS:INTERNAL=/nix/store/m0xb7zip21k6i0bvw5z1yl5dbk6153jn-jsoncpp-1.9.5-dev/include
+JSONCPP_STATIC_LDFLAGS:INTERNAL=-L/nix/store/c31bq4g5wx90xpra85r9j7swagikyr69-jsoncpp-1.9.5/lib;-ljsoncpp
+JSONCPP_STATIC_LDFLAGS_OTHER:INTERNAL=
+JSONCPP_STATIC_LIBDIR:INTERNAL=
+JSONCPP_STATIC_LIBRARIES:INTERNAL=jsoncpp
+JSONCPP_STATIC_LIBRARY_DIRS:INTERNAL=/nix/store/c31bq4g5wx90xpra85r9j7swagikyr69-jsoncpp-1.9.5/lib
+JSONCPP_STATIC_LIBS:INTERNAL=
+JSONCPP_STATIC_LIBS_L:INTERNAL=
+JSONCPP_STATIC_LIBS_OTHER:INTERNAL=
+JSONCPP_STATIC_LIBS_PATHS:INTERNAL=
+JSONCPP_VERSION:INTERNAL=1.9.5
+JSONCPP_jsoncpp_INCLUDEDIR:INTERNAL=
+JSONCPP_jsoncpp_LIBDIR:INTERNAL=
+JSONCPP_jsoncpp_PREFIX:INTERNAL=
+JSONCPP_jsoncpp_VERSION:INTERNAL=
 //ADVANCED property for variable: OPENGL_EGL_INCLUDE_DIR
 OPENGL_EGL_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: OPENGL_GLES2_INCLUDE_DIR
@@ -514,8 +552,12 @@ PKG_CONFIG_EXECUTABLE-ADVANCED:INTERNAL=1
 //linker supports push/pop state
 _CMAKE_LINKER_PUSHPOP_STATE_SUPPORTED:INTERNAL=TRUE
 __pkg_config_arguments_GLFW3:INTERNAL=REQUIRED;glfw3
+__pkg_config_arguments_JSONCPP:INTERNAL=REQUIRED;jsoncpp
 __pkg_config_checked_GLFW3:INTERNAL=1
+__pkg_config_checked_JSONCPP:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_GLFW3_glfw
 pkgcfg_lib_GLFW3_glfw-ADVANCED:INTERNAL=1
-prefix_result:INTERNAL=/nix/store/y60yyg91l6wx0x0bv9z0wz3rs5bsxnqh-glfw-3.4/lib
+//ADVANCED property for variable: pkgcfg_lib_JSONCPP_jsoncpp
+pkgcfg_lib_JSONCPP_jsoncpp-ADVANCED:INTERNAL=1
+prefix_result:INTERNAL=/nix/store/c31bq4g5wx90xpra85r9j7swagikyr69-jsoncpp-1.9.5/lib
 

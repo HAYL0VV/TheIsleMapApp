@@ -345,6 +345,30 @@ src/coordinates/CoordinateSystem.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TheIsleMapApp.dir/build.make CMakeFiles/TheIsleMapApp.dir/src/coordinates/CoordinateSystem.cpp.s
 .PHONY : src/coordinates/CoordinateSystem.cpp.s
 
+src/elements/ElementRenderer.o: src/elements/ElementRenderer.cpp.o
+.PHONY : src/elements/ElementRenderer.o
+
+# target to build an object file
+src/elements/ElementRenderer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TheIsleMapApp.dir/build.make CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.o
+.PHONY : src/elements/ElementRenderer.cpp.o
+
+src/elements/ElementRenderer.i: src/elements/ElementRenderer.cpp.i
+.PHONY : src/elements/ElementRenderer.i
+
+# target to preprocess a source file
+src/elements/ElementRenderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TheIsleMapApp.dir/build.make CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.i
+.PHONY : src/elements/ElementRenderer.cpp.i
+
+src/elements/ElementRenderer.s: src/elements/ElementRenderer.cpp.s
+.PHONY : src/elements/ElementRenderer.s
+
+# target to generate assembly for a file
+src/elements/ElementRenderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TheIsleMapApp.dir/build.make CMakeFiles/TheIsleMapApp.dir/src/elements/ElementRenderer.cpp.s
+.PHONY : src/elements/ElementRenderer.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -477,6 +501,9 @@ help:
 	@echo "... src/coordinates/CoordinateSystem.o"
 	@echo "... src/coordinates/CoordinateSystem.i"
 	@echo "... src/coordinates/CoordinateSystem.s"
+	@echo "... src/elements/ElementRenderer.o"
+	@echo "... src/elements/ElementRenderer.i"
+	@echo "... src/elements/ElementRenderer.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

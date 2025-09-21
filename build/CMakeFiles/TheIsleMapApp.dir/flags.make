@@ -4,7 +4,7 @@
 # compile CXX with /nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/runner/workspace/include -I/home/runner/workspace/external -I/home/runner/workspace/external/imgui -I/home/runner/workspace/external/imgui/backends
+CXX_INCLUDES = -I/home/runner/workspace/include -I/home/runner/workspace/external -I/home/runner/workspace/external/imgui -I/home/runner/workspace/external/imgui/backends -I/nix/store/m0xb7zip21k6i0bvw5z1yl5dbk6153jn-jsoncpp-1.9.5-dev/include
 
 CXX_FLAGS = -std=gnu++17
 
