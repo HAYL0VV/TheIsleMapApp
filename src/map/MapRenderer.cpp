@@ -1,0 +1,291 @@
+#include "MapRenderer.h"
+#include <imgui.h>
+#include <GLFW/glfw3.h>
+#include <iostream>
+#include <algorithm>
+
+#define STB_IMAGE_IMPLEMENTATION
+#include <stb/stb_image.h>
+
+MapRenderer::MapRenderer() {
+    // Initialize with default player marker at center
+    AddMarker(0.0f, 0.0f, 0, "Player");
+}
+
+MapRenderer::~MapRenderer() = default;
+
+bool MapRenderer::Initialize() {
+    std::cout << "Initializing MapRenderer...\n";
+    return true;
+}
+
+void MapRenderer::Render(float windowWidth, float windowHeight) {
+    // Create main map window
+    ImGui::SetNextWindowSize(ImVec2(windowWidth * 0.75f, windowHeight * 0.8f), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImVec2(10, 10), ImGuiCond_FirstUseEver);
+    
+    if (ImGui::Begin("The Isle - Gateway Map", nullptr, 
+                     ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_MenuBar)) {
+        
+        // Menu bar
+        if (ImGui::BeginMenuBar()) {
+            if (ImGui::BeginMenu("View")) {
+                ImGui::SliderFloat("Zoom", &m_zoom, 0.1f, 5.0f);
+                ImGui::Separator();
+                ImGui::Text("Pan: X=%.1f, Y=%.1f", m_panX, m_panY);
+                if (ImGui::Button("Reset View")) {
+                    m_zoom = 1.0f;
+                    m_panX = m_panY = 0.0f;
+                }
+                ImGui::EndMenu();
+            }
+            ImGui::EndMenuBar();
+        }
+        
+        ImVec2 canvas_p0 = ImGui::GetCursorScreenPos();
+        ImVec2 canvas_sz = ImGui::GetContentRegionAvail();
+        
+        if (canvas_sz.x < 50.0f) canvas_sz.x = 50.0f;
+        if (canvas_sz.y < 50.0f) canvas_sz.y = 50.0f;
+        
+        ImVec2 canvas_p1 = ImVec2(canvas_p0.x + canvas_sz.x, canvas_p0.y + canvas_sz.y);
+        
+        // Draw the map
+        ImDrawList* draw_list = ImGui::GetWindowDrawList();
+        
+        // Background
+        draw_list->AddRectFilled(canvas_p0, canvas_p1, IM_COL32(20, 25, 30, 255));
+        
+        // Map texture rendering would go here
+        if (m_baseMapTexture) {
+            // Calculate map display area with zoom and pan
+            float map_w = canvas_sz.x * m_zoom;
+            float map_h = canvas_sz.y * m_zoom;
+            ImVec2 map_p0 = ImVec2(canvas_p0.x + m_panX, canvas_p0.y + m_panY);
+            ImVec2 map_p1 = ImVec2(map_p0.x + map_w, map_p0.y + map_h);
+            
+            // Placeholder: draw a rectangle representing the map
+            draw_list->AddRect(map_p0, map_p1, IM_COL32(100, 100, 100, 255), 0.0f, 0, 2.0f);
+            draw_list->AddText(ImVec2(map_p0.x + 10, map_p0.y + 10), IM_COL32(255, 255, 255, 255), "Gateway Map");
+        }
+        
+        RenderGrid();
+        RenderMarkers();
+        
+        // Handle mouse interaction
+        ImGuiIO& io = ImGui::GetIO();
+        if (ImGui::IsItemHovered()) {
+            // Zoom with mouse wheel
+            if (io.MouseWheel != 0.0f) {
+                float zoom_delta = io.MouseWheel * 0.1f;
+                m_zoom += zoom_delta;
+                if (m_zoom < 0.1f) m_zoom = 0.1f;
+                if (m_zoom > 5.0f) m_zoom = 5.0f;
+            }
+            
+            // Pan with mouse drag
+            if (ImGui::IsMouseDragging(ImGuiMouseButton_Middle)) {
+                m_panX += io.MouseDelta.x;
+                m_panY += io.MouseDelta.y;
+            }
+            
+            // Add marker with right click
+            if (ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
+                float worldX, worldY;
+                ScreenToWorld(io.MousePos.x - canvas_p0.x, io.MousePos.y - canvas_p0.y, worldX, worldY);
+                AddMarker(worldX, worldY, 1, "Custom Marker");
+            }
+        }
+    }
+    ImGui::End();
+}
+
+void MapRenderer::RenderGrid() {
+    // Grid rendering implementation would go here
+    ImDrawList* draw_list = ImGui::GetWindowDrawList();
+    ImVec2 canvas_p0 = ImGui::GetCursorScreenPos();
+    ImVec2 canvas_sz = ImGui::GetContentRegionAvail();
+    
+    // Draw coordinate grid lines
+    const float grid_step = 50.0f * m_zoom;
+    for (float x = fmod(m_panX, grid_step); x < canvas_sz.x; x += grid_step) {
+        draw_list->AddLine(
+            ImVec2(canvas_p0.x + x, canvas_p0.y),
+            ImVec2(canvas_p0.x + x, canvas_p0.y + canvas_sz.y),
+            IM_COL32(60, 60, 60, 100)
+        );
+    }
+    
+    for (float y = fmod(m_panY, grid_step); y < canvas_sz.y; y += grid_step) {
+        draw_list->AddLine(
+            ImVec2(canvas_p0.x, canvas_p0.y + y),
+            ImVec2(canvas_p0.x + canvas_sz.x, canvas_p0.y + y),
+            IM_COL32(60, 60, 60, 100)
+        );
+    }
+}
+
+void MapRenderer::RenderMarkers() {
+    ImDrawList* draw_list = ImGui::GetWindowDrawList();
+    ImVec2 canvas_p0 = ImGui::GetCursorScreenPos();
+    
+    for (const auto& marker : m_markers) {
+        if (!marker.visible) continue;
+        
+        float screenX, screenY;
+        WorldToScreen(marker.x, marker.y, screenX, screenY);
+        
+        ImVec2 pos(canvas_p0.x + screenX, canvas_p0.y + screenY);
+        ImU32 color = IM_COL32(
+            (int)(marker.color[0] * 255),
+            (int)(marker.color[1] * 255),
+            (int)(marker.color[2] * 255),
+            (int)(marker.color[3] * 255)
+        );
+        
+        // Draw marker based on type
+        if (marker.type == 0) { // Player marker
+            draw_list->AddCircleFilled(pos, 8.0f, IM_COL32(0, 255, 0, 255));
+            draw_list->AddCircle(pos, 8.0f, IM_COL32(255, 255, 255, 255), 0, 2.0f);
+        } else { // Custom markers
+            draw_list->AddCircleFilled(pos, 6.0f, color);
+            draw_list->AddCircle(pos, 6.0f, IM_COL32(255, 255, 255, 255), 0, 1.0f);
+        }
+        
+        // Draw label
+        if (!marker.label.empty()) {
+            draw_list->AddText(
+                ImVec2(pos.x + 12, pos.y - 8),
+                IM_COL32(255, 255, 255, 255),
+                marker.label.c_str()
+            );
+        }
+    }
+}
+
+void MapRenderer::LoadMapTexture(const std::string& filePath) {
+    std::cout << "Loading map texture: " << filePath << "\n";
+    
+    m_baseMapTexture = std::make_unique<Texture>();
+    if (LoadTexture(filePath, *m_baseMapTexture)) {
+        std::cout << "Map texture loaded successfully: " << m_baseMapTexture->width 
+                  << "x" << m_baseMapTexture->height << "\n";
+    } else {
+        std::cout << "Failed to load map texture\n";
+        m_baseMapTexture.reset();
+    }
+}
+
+void MapRenderer::AddLayer(const std::string& name, const std::string& filePath) {
+    std::cout << "Adding layer: " << name << " from " << filePath << "\n";
+    
+    MapLayer layer;
+    layer.name = name;
+    layer.texture = std::make_unique<Texture>();
+    
+    if (LoadTexture(filePath, *layer.texture)) {
+        m_layers.push_back(std::move(layer));
+        std::cout << "Layer added successfully\n";
+    } else {
+        std::cout << "Failed to load layer texture\n";
+    }
+}
+
+bool MapRenderer::LoadTexture(const std::string& filePath, Texture& texture) {
+    unsigned char* data = stbi_load(filePath.c_str(), &texture.width, &texture.height, &texture.channels, 0);
+    if (!data) {
+        std::cout << "Failed to load image: " << filePath << " - " << stbi_failure_reason() << "\n";
+        return false;
+    }
+    
+    // For now, just store texture data without OpenGL calls
+    // This will be implemented when we have proper OpenGL context
+    texture.id = 0; // Placeholder
+    
+    stbi_image_free(data);
+    return true;
+}
+
+void MapRenderer::AddMarker(float x, float y, int type, const std::string& label) {
+    Marker marker;
+    marker.x = x;
+    marker.y = y;
+    marker.type = type;
+    marker.label = label;
+    
+    // Set default colors based on type
+    if (type == 0) { // Player
+        marker.color[0] = 0.0f; marker.color[1] = 1.0f; marker.color[2] = 0.0f; marker.color[3] = 1.0f;
+    } else { // Custom
+        marker.color[0] = 1.0f; marker.color[1] = 0.0f; marker.color[2] = 0.0f; marker.color[3] = 1.0f;
+    }
+    
+    m_markers.push_back(marker);
+}
+
+void MapRenderer::UpdatePlayerPosition(float x, float y) {
+    // Update the first marker (player marker)
+    if (!m_markers.empty() && m_markers[0].type == 0) {
+        m_markers[0].x = x;
+        m_markers[0].y = y;
+    }
+}
+
+void MapRenderer::SetLayerVisibility(const std::string& name, bool visible) {
+    for (auto& layer : m_layers) {
+        if (layer.name == name) {
+            layer.visible = visible;
+            break;
+        }
+    }
+}
+
+void MapRenderer::SetLayerOpacity(const std::string& name, float opacity) {
+    for (auto& layer : m_layers) {
+        if (layer.name == name) {
+            layer.opacity = opacity;
+            break;
+        }
+    }
+}
+
+void MapRenderer::RemoveMarker(int index) {
+    if (index >= 0 && index < static_cast<int>(m_markers.size())) {
+        m_markers.erase(m_markers.begin() + index);
+    }
+}
+
+void MapRenderer::ClearCustomMarkers() {
+    // Remove all markers except the player marker (type 0)
+    m_markers.erase(
+        std::remove_if(m_markers.begin(), m_markers.end(),
+                      [](const Marker& marker) { return marker.type != 0; }),
+        m_markers.end()
+    );
+}
+
+void MapRenderer::ScreenToWorld(float screenX, float screenY, float& worldX, float& worldY) const {
+    // Convert screen coordinates to world coordinates
+    worldX = (screenX - m_panX) / m_zoom;
+    worldY = (screenY - m_panY) / m_zoom;
+    
+    // Convert to The Isle coordinate system
+    worldX = MAP_MIN_X + (worldX / 1000.0f) * (MAP_MAX_X - MAP_MIN_X);
+    worldY = MAP_MIN_Y + (worldY / 1000.0f) * (MAP_MAX_Y - MAP_MIN_Y);
+}
+
+void MapRenderer::WorldToScreen(float worldX, float worldY, float& screenX, float& screenY) const {
+    // Convert The Isle coordinates to screen coordinates
+    float normalizedX = (worldX - MAP_MIN_X) / (MAP_MAX_X - MAP_MIN_X);
+    float normalizedY = (worldY - MAP_MIN_Y) / (MAP_MAX_Y - MAP_MIN_Y);
+    
+    screenX = normalizedX * 1000.0f * m_zoom + m_panX;
+    screenY = normalizedY * 1000.0f * m_zoom + m_panY;
+}
+
+void MapRenderer::Shutdown() {
+    // Cleanup (OpenGL cleanup will be added later)
+    m_layers.clear();
+    m_markers.clear();
+    std::cout << "MapRenderer shutdown.\n";
+}

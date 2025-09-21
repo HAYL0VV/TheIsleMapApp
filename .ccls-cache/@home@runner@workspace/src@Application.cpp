@@ -1,0 +1,214 @@
+#include "Application.h"
+#include "MapRenderer.h"
+#include "UIManager.h"
+#include "CoordinateSystem.h"
+#include "OverlayManager.h"
+
+#include <imgui/imgui.h>
+#include <imgui/backends/imgui_impl_glfw.h>
+#include <imgui/backends/imgui_impl_opengl3.h>
+#include <GL/gl.h>
+#include <iostream>
+
+Application* g_application = nullptr;
+
+Application::Application() {
+    g_application = this;
+    m_mapRenderer = std::make_unique<MapRenderer>();
+    m_uiManager = std::make_unique<UIManager>();
+    m_coordinateSystem = std::make_unique<CoordinateSystem>();
+    m_overlayManager = std::make_unique<OverlayManager>();
+}
+
+Application::~Application() {
+    g_application = nullptr;
+}
+
+bool Application::Initialize() {
+    // Initialize GLFW
+    if (!glfwInit()) {
+        std::cerr << "Failed to initialize GLFW\n";
+        return false;
+    }
+    
+    // Create window
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    
+    m_window = glfwCreateWindow(1200, 800, "The Isle Interactive Map", nullptr, nullptr);
+    if (!m_window) {
+        std::cerr << "Failed to create GLFW window\n";
+        glfwTerminate();
+        return false;
+    }
+    
+    glfwMakeContextCurrent(m_window);
+    glfwSwapInterval(1); // Enable vsync
+    
+    // Set callbacks
+    glfwSetWindowCloseCallback(m_window, WindowCloseCallback);
+    glfwSetKeyCallback(m_window, KeyCallback);
+    glfwSetWindowUserPointer(m_window, this);
+    
+    // Initialize ImGui
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    
+    // Setup ImGui style
+    ImGui::StyleColorsDark();
+    
+    // Initialize ImGui backends
+    ImGui_ImplGlfw_InitForOpenGL(m_window, true);
+    ImGui_ImplOpenGL3_Init("#version 130");
+    
+    // Initialize components
+    if (!m_mapRenderer->Initialize()) {
+        std::cerr << "Failed to initialize MapRenderer\n";
+        return false;
+    }
+    
+    if (!m_uiManager->Initialize()) {
+        std::cerr << "Failed to initialize UIManager\n";
+        return false;
+    }
+    
+    if (!m_coordinateSystem->Initialize()) {
+        std::cerr << "Failed to initialize CoordinateSystem\n";
+        return false;
+    }
+    
+    if (!m_overlayManager->Initialize()) {
+        std::cerr << "Failed to initialize OverlayManager\n";
+        return false;
+    }
+    
+    // Connect components
+    m_uiManager->SetMapRenderer(m_mapRenderer.get());
+    m_uiManager->SetCoordinateSystem(m_coordinateSystem.get());
+    m_overlayManager->SetMapRenderer(m_mapRenderer.get());
+    
+    // Set up UI callbacks
+    m_uiManager->SetToggleOverlayCallback([this](bool enable) {
+        m_overlayMode = enable;
+        m_overlayManager->EnableOverlay(enable);
+    });
+    
+    // Set up coordinate update callback
+    m_coordinateSystem->StartAutoUpdate([this](const Coordinates& coords) {
+        if (coords.valid) {
+            m_mapRenderer->UpdatePlayerPosition(coords.x, coords.y);
+        }
+    });
+    
+    // Load map assets
+    m_mapRenderer->LoadMapTexture("assets/maps/gateway-map.png");
+    m_mapRenderer->AddLayer("water", "assets/maps/water-layer.png");
+    m_mapRenderer->AddLayer("sanctuaries", "assets/maps/sanctuaries-layer.png");
+    m_mapRenderer->AddLayer("migration", "assets/maps/migration-layer.png");
+    m_mapRenderer->AddLayer("structures", "assets/maps/structures-layer.png");
+    
+    m_isRunning = true;
+    std::cout << "Application components initialized successfully.\n";
+    
+    return true;
+}
+
+void Application::Run() {
+    while (m_isRunning && !glfwWindowShouldClose(m_window)) {
+        glfwPollEvents();
+        
+        Update();
+        Render();
+        
+        glfwSwapBuffers(m_window);
+    }
+}
+
+void Application::Update() {
+    HandleInput();
+}
+
+void Application::Render() {
+    int display_w, display_h;
+    glfwGetFramebufferSize(m_window, &display_w, &display_h);
+    glViewport(0, 0, display_w, display_h);
+    
+    glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    
+    // Start ImGui frame
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplGlfw_NewFrame();
+    ImGui::NewFrame();
+    
+    // Render map (will be in ImGui window)
+    m_mapRenderer->Render(static_cast<float>(display_w), static_cast<float>(display_h));
+    
+    // Render UI
+    m_uiManager->Render();
+    
+    // Render overlay if enabled
+    if (m_overlayMode) {
+        m_overlayManager->Render();
+    }
+    
+    // Render ImGui
+    ImGui::Render();
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+}
+
+void Application::HandleInput() {
+    // Handle application-level input
+    if (glfwGetKey(m_window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
+        m_isRunning = false;
+    }
+}
+
+void Application::Shutdown() {
+    if (m_coordinateSystem) {
+        m_coordinateSystem->Shutdown();
+    }
+    
+    if (m_overlayManager) {
+        m_overlayManager->Shutdown();
+    }
+    
+    if (m_uiManager) {
+        m_uiManager->Shutdown();
+    }
+    
+    if (m_mapRenderer) {
+        m_mapRenderer->Shutdown();
+    }
+    
+    // Cleanup ImGui
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
+    
+    // Cleanup GLFW
+    if (m_window) {
+        glfwDestroyWindow(m_window);
+    }
+    glfwTerminate();
+}
+
+void Application::WindowCloseCallback(GLFWwindow* window) {
+    if (g_application) {
+        g_application->m_isRunning = false;
+    }
+}
+
+void Application::KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+    if (key == GLFW_KEY_O && action == GLFW_PRESS && mods == GLFW_MOD_CONTROL) {
+        // Toggle overlay mode with Ctrl+O
+        if (g_application) {
+            g_application->m_overlayMode = !g_application->m_overlayMode;
+            g_application->m_overlayManager->EnableOverlay(g_application->m_overlayMode);
+        }
+    }
+}
