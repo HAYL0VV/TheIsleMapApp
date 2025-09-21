@@ -216,21 +216,49 @@ void UIManager::RenderMarkerControls() {
 }
 
 void UIManager::RenderCoordinateInput() {
-    ImGui::SetNextWindowSize(ImVec2(300, 120), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(ImVec2(320, 180), ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowPos(ImVec2(500, 400), ImGuiCond_FirstUseEver);
     
     if (ImGui::Begin("Coordinate Input", nullptr, ImGuiWindowFlags_NoCollapse)) {
-        ImGui::Text("Manual Coordinates:");
-        ImGui::InputText("##coords", m_manualCoordinates, sizeof(m_manualCoordinates));
-        ImGui::SameLine();
+        // Coordinate source selection
+        ImGui::Text("Source de coordonnées:");
+        static int sourceSelection = 0; // 0=Manual, 1=Clipboard, 2=Memory, 3=OCR
+        const char* sources[] = { "Manuel", "Presse-papier (20s)", "Mémoire", "OCR" };
         
-        if (ImGui::Button("Go") && m_coordinateSystem) {
-            Coordinates coords;
-            if (m_coordinateSystem->ParseCoordinates(m_manualCoordinates, coords)) {
-                m_coordinateSystem->SetManualCoordinates(coords);
+        if (ImGui::Combo("##source", &sourceSelection, sources, IM_ARRAYSIZE(sources))) {
+            if (m_coordinateSystem) {
+                m_coordinateSystem->SetCoordinateSource(static_cast<CoordinateSystem::CoordinateSource>(sourceSelection));
             }
         }
         
+        ImGui::Separator();
+        
+        // Manual input (only show if Manual is selected)
+        if (sourceSelection == 0) {
+            ImGui::Text("Coordonnées manuelles:");
+            ImGui::InputText("##coords", m_manualCoordinates, sizeof(m_manualCoordinates));
+            ImGui::SameLine();
+            
+            if (ImGui::Button("Go") && m_coordinateSystem) {
+                Coordinates coords;
+                if (m_coordinateSystem->ParseCoordinates(m_manualCoordinates, coords)) {
+                    m_coordinateSystem->SetManualCoordinates(coords);
+                }
+            }
+        } else {
+            // Auto-update status
+            if (m_coordinateSystem) {
+                bool isAutoRunning = m_coordinateSystem->IsAutoUpdateRunning();
+                ImGui::Text("Détection automatique: %s", isAutoRunning ? "ACTIVE" : "INACTIVE");
+                
+                if (sourceSelection == 1) {
+                    ImGui::Text("Vérifie le presse-papier toutes les 20s");
+                    ImGui::Text("Copiez vos coords depuis The Isle (Tab)");
+                }
+            }
+        }
+        
+        ImGui::Separator();
         ImGui::Text("Format: X: -123.45 Y: 678.90");
     }
     ImGui::End();

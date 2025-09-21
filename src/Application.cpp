@@ -102,8 +102,12 @@ bool Application::Initialize() {
     m_coordinateSystem->StartAutoUpdate([this](const Coordinates& coords) {
         if (coords.valid) {
             m_mapRenderer->UpdatePlayerPosition(coords.x, coords.y);
+            std::cout << "Position mise à jour: X=" << coords.x << " Y=" << coords.y << "\n";
         }
     });
+    
+    // Set default coordinate source to Clipboard for auto-detection
+    m_coordinateSystem->SetCoordinateSource(CoordinateSystem::CoordinateSource::Clipboard);
     
     // Load map assets
     m_mapRenderer->LoadMapTexture("assets/maps/gateway-map.png");
