@@ -88,9 +88,13 @@ args = "TheIsleMapApp"
 name = "TheIsleMapApp"
 author = "agent"
 
+[workflows.workflow.metadata]
+outputType = "vnc"
+
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "cd build && ./TheIsleMapApp"
+args = "DISPLAY=:0 cd build && ./TheIsleMapApp"
 
-[workflows.workflow.metadata]
-outputType = "console"
+[[ports]]
+localPort = 34157
+externalPort = 80
