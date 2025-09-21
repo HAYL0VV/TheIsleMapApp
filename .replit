@@ -94,7 +94,3 @@ outputType = "vnc"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "DISPLAY=:0 cd build && ./TheIsleMapApp"
-
-[[ports]]
-localPort = 34157
-externalPort = 80
