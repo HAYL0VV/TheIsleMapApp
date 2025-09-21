@@ -107,6 +107,10 @@ bool Application::Initialize() {
     m_uiManager->SetElementRenderer(m_elementRenderer.get());
     m_overlayManager->SetMapRenderer(m_mapRenderer.get());
     
+    // Connect renderers to MapRenderer for overlay rendering
+    m_mapRenderer->SetElementRenderer(m_elementRenderer.get());
+    m_mapRenderer->SetZoneLabelsRenderer(m_zoneLabelsRenderer.get());
+    
     // Set up UI callbacks
     m_uiManager->SetToggleOverlayCallback([this](bool enable) {
         m_overlayMode = enable;
@@ -173,13 +177,7 @@ void Application::Render() {
     // Render map (will be in ImGui window)
     m_mapRenderer->Render(static_cast<float>(display_w), static_cast<float>(display_h));
     
-    // Render elements and zone labels on the map
-    // TODO: Get proper zoom/offset values from MapRenderer
-    if (m_elementRenderer && ImGui::Begin("Map Viewer")) {
-        m_elementRenderer->Render(static_cast<float>(display_w), static_cast<float>(display_h), 1.0f, 0.0f, 0.0f);
-        m_zoneLabelsRenderer->Render(static_cast<float>(display_w), static_cast<float>(display_h), 1.0f, 0.0f, 0.0f);
-        ImGui::End();
-    }
+    // Elements and zone labels are now rendered directly within the map window
     
     // Render UI
     m_uiManager->Render();

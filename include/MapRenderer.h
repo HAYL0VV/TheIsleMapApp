@@ -26,6 +26,9 @@ struct Marker {
     bool visible = true;
 };
 
+class ElementRenderer;
+class ZoneLabelsRenderer;
+
 class MapRenderer {
 public:
     MapRenderer();
@@ -34,6 +37,10 @@ public:
     bool Initialize();
     void Render(float windowWidth, float windowHeight);
     void Shutdown();
+    
+    // Set renderers for elements and zone labels
+    void SetElementRenderer(ElementRenderer* renderer) { m_elementRenderer = renderer; }
+    void SetZoneLabelsRenderer(ZoneLabelsRenderer* renderer) { m_zoneLabelsRenderer = renderer; }
     
     // Map management
     void LoadMapTexture(const std::string& filePath);
@@ -65,6 +72,10 @@ private:
     float m_zoom = 1.0f;
     float m_panX = 0.0f;
     float m_panY = 0.0f;
+    
+    // External renderers for overlays
+    ElementRenderer* m_elementRenderer = nullptr;
+    ZoneLabelsRenderer* m_zoneLabelsRenderer = nullptr;
     
     // The Isle coordinate system bounds (from islemaps.com)
     static constexpr float MAP_MIN_X = -3400.0f;

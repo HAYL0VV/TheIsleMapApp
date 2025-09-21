@@ -1,7 +1,9 @@
 #include "MapRenderer.h"
-#include <imgui/imgui.h>
+#include <imgui.h>
+#include <GLFW/glfw3.h>
 #include <GL/gl.h>
 #include <iostream>
+#include <algorithm>
 
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb/stb_image.h>
@@ -55,17 +57,32 @@ void MapRenderer::Render(float windowWidth, float windowHeight) {
         // Background
         draw_list->AddRectFilled(canvas_p0, canvas_p1, IM_COL32(20, 25, 30, 255));
         
-        // Map texture rendering would go here
-        if (m_baseMapTexture) {
+        // Render map texture
+        if (m_baseMapTexture && m_baseMapTexture->id > 0) {
             // Calculate map display area with zoom and pan
             float map_w = canvas_sz.x * m_zoom;
             float map_h = canvas_sz.y * m_zoom;
             ImVec2 map_p0 = ImVec2(canvas_p0.x + m_panX, canvas_p0.y + m_panY);
             ImVec2 map_p1 = ImVec2(map_p0.x + map_w, map_p0.y + map_h);
             
-            // Placeholder: draw a rectangle representing the map
+            // Render base map texture
+            ImTextureID texID = (ImTextureID)(uint64_t)m_baseMapTexture->id;
+            draw_list->AddImage(texID, map_p0, map_p1);
+            
+            // Render layers on top
+            for (const auto& layer : m_layers) {
+                if (layer.visible && layer.texture && layer.texture->id > 0) {
+                    ImU32 tint = IM_COL32(255, 255, 255, static_cast<int>(layer.opacity * 255));
+                    ImTextureID layerTexID = (ImTextureID)(uint64_t)layer.texture->id;
+                    draw_list->AddImage(layerTexID, map_p0, map_p1, ImVec2(0, 0), ImVec2(1, 1), tint);
+                }
+            }
+        } else {
+            // Fallback when no texture is loaded
+            ImVec2 map_p0 = ImVec2(canvas_p0.x + m_panX, canvas_p0.y + m_panY);
+            ImVec2 map_p1 = ImVec2(map_p0.x + canvas_sz.x * m_zoom, map_p0.y + canvas_sz.y * m_zoom);
             draw_list->AddRect(map_p0, map_p1, IM_COL32(100, 100, 100, 255), 0.0f, 0, 2.0f);
-            draw_list->AddText(ImVec2(map_p0.x + 10, map_p0.y + 10), IM_COL32(255, 255, 255, 255), "Gateway Map");
+            draw_list->AddText(ImVec2(map_p0.x + 10, map_p0.y + 10), IM_COL32(255, 255, 255, 255), "Gateway Map (Loading...)");
         }
         
         RenderGrid();
@@ -73,16 +90,41 @@ void MapRenderer::Render(float windowWidth, float windowHeight) {
         
         // Handle mouse interaction
         ImGuiIO& io = ImGui::GetIO();
-        if (ImGui::IsItemHovered()) {
+        
+        // Create an invisible button covering the entire canvas for interaction
+        ImGui::SetCursorScreenPos(canvas_p0);
+        ImGui::InvisibleButton("map_interaction", canvas_sz);
+        
+        bool isHovered = ImGui::IsItemHovered();
+        bool isActive = ImGui::IsItemActive();
+        
+        if (isHovered) {
             // Zoom with mouse wheel
             if (io.MouseWheel != 0.0f) {
-                float zoom_delta = io.MouseWheel * 0.1f;
+                float zoom_delta = io.MouseWheel * 0.15f; // Increased sensitivity
+                float old_zoom = m_zoom;
                 m_zoom += zoom_delta;
                 if (m_zoom < 0.1f) m_zoom = 0.1f;
-                if (m_zoom > 5.0f) m_zoom = 5.0f;
+                if (m_zoom > 10.0f) m_zoom = 10.0f; // Increased max zoom
+                
+                // Zoom towards mouse position
+                if (m_zoom != old_zoom) {
+                    ImVec2 mouse_pos = ImVec2(io.MousePos.x - canvas_p0.x, io.MousePos.y - canvas_p0.y);
+                    float zoom_ratio = m_zoom / old_zoom;
+                    m_panX = (m_panX - mouse_pos.x) * zoom_ratio + mouse_pos.x;
+                    m_panY = (m_panY - mouse_pos.y) * zoom_ratio + mouse_pos.y;
+                }
+                
+                std::cout << "Zoom: " << m_zoom << "\n";
             }
             
-            // Pan with mouse drag
+            // Pan with left mouse drag (changed from middle to left)
+            if (ImGui::IsMouseDragging(ImGuiMouseButton_Left)) {
+                m_panX += io.MouseDelta.x;
+                m_panY += io.MouseDelta.y;
+            }
+            
+            // Pan with middle mouse drag (kept as alternative)
             if (ImGui::IsMouseDragging(ImGuiMouseButton_Middle)) {
                 m_panX += io.MouseDelta.x;
                 m_panY += io.MouseDelta.y;
@@ -197,20 +239,25 @@ bool MapRenderer::LoadTexture(const std::string& filePath, Texture& texture) {
         return false;
     }
     
+    // Create OpenGL texture
     glGenTextures(1, &texture.id);
     glBindTexture(GL_TEXTURE_2D, texture.id);
     
+    // Set texture format
     GLenum format = GL_RGB;
     if (texture.channels == 4) format = GL_RGBA;
     else if (texture.channels == 1) format = GL_RED;
     
+    // Upload texture data
     glTexImage2D(GL_TEXTURE_2D, 0, format, texture.width, texture.height, 0, format, GL_UNSIGNED_BYTE, data);
-    glGenerateMipmap(GL_TEXTURE_2D);
     
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    // Set texture parameters
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    
+    std::cout << "Texture created with ID: " << texture.id << "\n";
     
     stbi_image_free(data);
     return true;
@@ -241,6 +288,39 @@ void MapRenderer::UpdatePlayerPosition(float x, float y) {
     }
 }
 
+void MapRenderer::SetLayerVisibility(const std::string& name, bool visible) {
+    for (auto& layer : m_layers) {
+        if (layer.name == name) {
+            layer.visible = visible;
+            break;
+        }
+    }
+}
+
+void MapRenderer::SetLayerOpacity(const std::string& name, float opacity) {
+    for (auto& layer : m_layers) {
+        if (layer.name == name) {
+            layer.opacity = opacity;
+            break;
+        }
+    }
+}
+
+void MapRenderer::RemoveMarker(int index) {
+    if (index >= 0 && index < static_cast<int>(m_markers.size())) {
+        m_markers.erase(m_markers.begin() + index);
+    }
+}
+
+void MapRenderer::ClearCustomMarkers() {
+    // Remove all markers except the player marker (type 0)
+    m_markers.erase(
+        std::remove_if(m_markers.begin(), m_markers.end(),
+                      [](const Marker& marker) { return marker.type != 0; }),
+        m_markers.end()
+    );
+}
+
 void MapRenderer::ScreenToWorld(float screenX, float screenY, float& worldX, float& worldY) const {
     // Convert screen coordinates to world coordinates
     worldX = (screenX - m_panX) / m_zoom;
@@ -261,17 +341,20 @@ void MapRenderer::WorldToScreen(float worldX, float worldY, float& screenX, floa
 }
 
 void MapRenderer::Shutdown() {
-    // Cleanup textures
-    if (m_baseMapTexture) {
+    // Cleanup OpenGL textures
+    if (m_baseMapTexture && m_baseMapTexture->id > 0) {
         glDeleteTextures(1, &m_baseMapTexture->id);
+        m_baseMapTexture->id = 0;
     }
     
     for (auto& layer : m_layers) {
-        if (layer.texture) {
+        if (layer.texture && layer.texture->id > 0) {
             glDeleteTextures(1, &layer.texture->id);
+            layer.texture->id = 0;
         }
     }
     
     m_layers.clear();
     m_markers.clear();
+    std::cout << "MapRenderer shutdown.\n";
 }
