@@ -90,16 +90,41 @@ void MapRenderer::Render(float windowWidth, float windowHeight) {
         
         // Handle mouse interaction
         ImGuiIO& io = ImGui::GetIO();
-        if (ImGui::IsItemHovered()) {
+        
+        // Create an invisible button covering the entire canvas for interaction
+        ImGui::SetCursorScreenPos(canvas_p0);
+        ImGui::InvisibleButton("map_interaction", canvas_sz);
+        
+        bool isHovered = ImGui::IsItemHovered();
+        bool isActive = ImGui::IsItemActive();
+        
+        if (isHovered) {
             // Zoom with mouse wheel
             if (io.MouseWheel != 0.0f) {
-                float zoom_delta = io.MouseWheel * 0.1f;
+                float zoom_delta = io.MouseWheel * 0.15f; // Increased sensitivity
+                float old_zoom = m_zoom;
                 m_zoom += zoom_delta;
                 if (m_zoom < 0.1f) m_zoom = 0.1f;
-                if (m_zoom > 5.0f) m_zoom = 5.0f;
+                if (m_zoom > 10.0f) m_zoom = 10.0f; // Increased max zoom
+                
+                // Zoom towards mouse position
+                if (m_zoom != old_zoom) {
+                    ImVec2 mouse_pos = ImVec2(io.MousePos.x - canvas_p0.x, io.MousePos.y - canvas_p0.y);
+                    float zoom_ratio = m_zoom / old_zoom;
+                    m_panX = (m_panX - mouse_pos.x) * zoom_ratio + mouse_pos.x;
+                    m_panY = (m_panY - mouse_pos.y) * zoom_ratio + mouse_pos.y;
+                }
+                
+                std::cout << "Zoom: " << m_zoom << "\n";
             }
             
-            // Pan with mouse drag
+            // Pan with left mouse drag (changed from middle to left)
+            if (ImGui::IsMouseDragging(ImGuiMouseButton_Left)) {
+                m_panX += io.MouseDelta.x;
+                m_panY += io.MouseDelta.y;
+            }
+            
+            // Pan with middle mouse drag (kept as alternative)
             if (ImGui::IsMouseDragging(ImGuiMouseButton_Middle)) {
                 m_panX += io.MouseDelta.x;
                 m_panY += io.MouseDelta.y;

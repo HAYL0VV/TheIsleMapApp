@@ -43,6 +43,7 @@ private:
     bool m_showSanctuariesLayer = true;
     bool m_showMigrationLayer = true;
     bool m_showStructuresLayer = true;
+    bool m_showLabelsLayer = true;
     
     // Style
     void SetupStyles();

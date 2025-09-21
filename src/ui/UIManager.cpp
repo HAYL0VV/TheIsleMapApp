@@ -192,6 +192,13 @@ void UIManager::RenderLayerControls() {
         if (ImGui::Checkbox("Structures", &m_showStructuresLayer) && m_mapRenderer) {
             m_mapRenderer->SetLayerVisibility("structures", m_showStructuresLayer);
         }
+        
+        ImGui::BeginDisabled(); // Disabled for now
+        bool labelsEnabled = false;
+        ImGui::Checkbox("Labels Région", &labelsEnabled);
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        ImGui::TextDisabled("(Bientôt disponible)");
     }
     ImGui::End();
 }
@@ -208,9 +215,10 @@ void UIManager::RenderMarkerControls() {
             m_mapRenderer->ClearCustomMarkers();
         }
         
-        ImGui::Text("Right-click on map to add marker");
-        ImGui::Text("Middle-click and drag to pan");
-        ImGui::Text("Mouse wheel to zoom");
+        ImGui::Text("Clic droit: ajouter marqueur");
+        ImGui::Text("Clic gauche + glisser: déplacer");
+        ImGui::Text("Molette souris: zoomer/dézoomer");
+        ImGui::Text("Zoom actuel: %.2fx", m_mapRenderer ? m_mapRenderer->GetZoom() : 1.0f);
     }
     ImGui::End();
 }
