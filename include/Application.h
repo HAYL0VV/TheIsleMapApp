@@ -7,6 +7,7 @@ class MapRenderer;
 class UIManager;
 class CoordinateSystem;
 class OverlayManager;
+class ElementRenderer;
 
 class Application {
 public:
@@ -23,6 +24,7 @@ private:
     std::unique_ptr<UIManager> m_uiManager;
     std::unique_ptr<CoordinateSystem> m_coordinateSystem;
     std::unique_ptr<OverlayManager> m_overlayManager;
+    std::unique_ptr<ElementRenderer> m_elementRenderer;
     
     bool m_isRunning = false;
     bool m_overlayMode = false;

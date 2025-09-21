@@ -1,5 +1,6 @@
 { pkgs }: {
 	deps = [
+   pkgs.jsoncpp
    pkgs.wayland-protocols
    pkgs.wayland
    pkgs.xorg.libXinerama

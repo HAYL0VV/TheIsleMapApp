@@ -3,6 +3,7 @@
 #include "UIManager.h"
 #include "CoordinateSystem.h"
 #include "OverlayManager.h"
+#include "ElementRenderer.h"
 
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
@@ -18,6 +19,7 @@ Application::Application() {
     m_uiManager = std::make_unique<UIManager>();
     m_coordinateSystem = std::make_unique<CoordinateSystem>();
     m_overlayManager = std::make_unique<OverlayManager>();
+    m_elementRenderer = std::make_unique<ElementRenderer>();
 }
 
 Application::~Application() {
@@ -87,6 +89,11 @@ bool Application::Initialize() {
         return false;
     }
     
+    if (!m_elementRenderer->Initialize()) {
+        std::cerr << "Failed to initialize ElementRenderer\n";
+        return false;
+    }
+    
     // Connect components
     m_uiManager->SetMapRenderer(m_mapRenderer.get());
     m_uiManager->SetCoordinateSystem(m_coordinateSystem.get());
@@ -109,14 +116,14 @@ bool Application::Initialize() {
     // Set default coordinate source to Clipboard for auto-detection
     m_coordinateSystem->SetCoordinateSource(CoordinateSystem::CoordinateSource::Clipboard);
     
-    // Load map assets
-    m_mapRenderer->LoadMapTexture("assets/maps/gateway-map.png");
+    // Load map assets (using Vulnona map as base)
+    m_mapRenderer->LoadMapTexture("assets/maps/gateway-map-vulnona.png");
     m_mapRenderer->AddLayer("water", "assets/maps/water-layer.png");
     m_mapRenderer->AddLayer("sanctuaries", "assets/maps/sanctuaries-layer.png");
     m_mapRenderer->AddLayer("migration", "assets/maps/migration-layer.png");
     m_mapRenderer->AddLayer("structures", "assets/maps/structures-layer.png");
-    // Alternative layer disabled for now (vulnona source needs different approach)
-    // m_mapRenderer->AddLayer("vulnona", "assets/maps/vulnona-gateway-2500.png");
+    // Load element data
+    m_elementRenderer->LoadElementsFromJson("assets/data/vulnona-elements.json");
     
     m_isRunning = true;
     std::cout << "Application components initialized successfully.\n";

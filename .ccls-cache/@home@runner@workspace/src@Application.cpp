@@ -4,10 +4,10 @@
 #include "CoordinateSystem.h"
 #include "OverlayManager.h"
 
-#include <imgui/imgui.h>
-#include <imgui/backends/imgui_impl_glfw.h>
-#include <imgui/backends/imgui_impl_opengl3.h>
-#include <GL/gl.h>
+#include <imgui.h>
+#include <imgui_impl_glfw.h>
+#include <imgui_impl_opengl3.h>
+#include <GLFW/glfw3.h>
 #include <iostream>
 
 Application* g_application = nullptr;
@@ -46,6 +46,8 @@ bool Application::Initialize() {
     glfwMakeContextCurrent(m_window);
     glfwSwapInterval(1); // Enable vsync
     
+    // Initialize OpenGL context (GLFW handles this)
+    
     // Set callbacks
     glfwSetWindowCloseCallback(m_window, WindowCloseCallback);
     glfwSetKeyCallback(m_window, KeyCallback);
@@ -56,7 +58,6 @@ bool Application::Initialize() {
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
     
     // Setup ImGui style
     ImGui::StyleColorsDark();
@@ -101,8 +102,12 @@ bool Application::Initialize() {
     m_coordinateSystem->StartAutoUpdate([this](const Coordinates& coords) {
         if (coords.valid) {
             m_mapRenderer->UpdatePlayerPosition(coords.x, coords.y);
+            std::cout << "Position mise à jour: X=" << coords.x << " Y=" << coords.y << "\n";
         }
     });
+    
+    // Set default coordinate source to Clipboard for auto-detection
+    m_coordinateSystem->SetCoordinateSource(CoordinateSystem::CoordinateSource::Clipboard);
     
     // Load map assets
     m_mapRenderer->LoadMapTexture("assets/maps/gateway-map.png");
@@ -110,6 +115,8 @@ bool Application::Initialize() {
     m_mapRenderer->AddLayer("sanctuaries", "assets/maps/sanctuaries-layer.png");
     m_mapRenderer->AddLayer("migration", "assets/maps/migration-layer.png");
     m_mapRenderer->AddLayer("structures", "assets/maps/structures-layer.png");
+    // Alternative layer disabled for now (vulnona source needs different approach)
+    // m_mapRenderer->AddLayer("vulnona", "assets/maps/vulnona-gateway-2500.png");
     
     m_isRunning = true;
     std::cout << "Application components initialized successfully.\n";

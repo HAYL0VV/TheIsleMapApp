@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GLFW3 REQUIRED glfw3)
 find_package(OpenGL REQUIRED)
+pkg_check_modules(JSONCPP REQUIRED jsoncpp)
 
 # Include directories
 include_directories(include)
@@ -15,6 +16,7 @@ include_directories(external)
 include_directories(external/imgui)
 include_directories(external/imgui/backends)
 include_directories(${GLFW3_INCLUDE_DIRS})
+include_directories(${JSONCPP_INCLUDE_DIRS})
 
 # ImGui sources
 set(IMGUI_DIR external/imgui)
@@ -38,6 +40,7 @@ add_executable(${PROJECT_NAME}
 # Link libraries
 target_link_libraries(${PROJECT_NAME} 
     ${GLFW3_LIBRARIES}
+    ${JSONCPP_LIBRARIES}
     OpenGL::GL
     ${CMAKE_DL_LIBS}
 )

@@ -1,0 +1,30 @@
+{
+  "animals_terrestrial": [
+    {"name": "Deer", "x": -200, "y": 150, "icon": "deer.png"},
+    {"name": "Boar", "x": 300, "y": -100, "icon": "boar.png"},
+    {"name": "Rabbit", "x": -50, "y": 200, "icon": "rabbit.png"},
+    {"name": "Fox", "x": 100, "y": -200, "icon": "fox.png"}
+  ],
+  "animals_aquatic": [
+    {"name": "Fish", "x": 0, "y": 0, "icon": "fish.png"},
+    {"name": "Turtle", "x": -150, "y": 100, "icon": "turtle.png"},
+    {"name": "Frog", "x": 50, "y": 150, "icon": "frog.png"}
+  ],
+  "fruits": [
+    {"name": "Apple", "x": -100, "y": -50, "icon": "apple.png"},
+    {"name": "Berry", "x": 200, "y": 100, "icon": "berry.png"},
+    {"name": "Orange", "x": -250, "y": 0, "icon": "orange.png"}
+  ],
+  "nuts": [
+    {"name": "Acorn", "x": 150, "y": 50, "icon": "acorn.png"},
+    {"name": "Walnut", "x": -80, "y": -150, "icon": "walnut.png"}
+  ],
+  "vegetables": [
+    {"name": "Mushroom", "x": 0, "y": -100, "icon": "mushroom.png"},
+    {"name": "Root", "x": -200, "y": -200, "icon": "root.png"}
+  ],
+  "flowers": [
+    {"name": "Rose", "x": 250, "y": 200, "icon": "rose.png"},
+    {"name": "Lily", "x": -300, "y": 150, "icon": "lily.png"}
+  ]
+}
