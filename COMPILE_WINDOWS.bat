@@ -55,7 +55,8 @@ if exist build (
 mkdir build
 cd build
 
-echo Configuration du projet...
+echo Configuration du projet (version Windows)...
+copy ..\CMakeLists_WINDOWS.txt ..\CMakeLists.txt
 cmake -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release ..
 if %ERRORLEVEL% neq 0 (
     echo ERREUR: Configuration echouee !
